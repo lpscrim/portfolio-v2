@@ -3,7 +3,7 @@ import Link from "next/link";
 import projects from "../../../data/projects";
 import AnimateIn from "../../UI/AnimateIn";
 import Services from "./Services";
-const content = projects.slice(0, 4);
+const content = projects.slice(0, 3);
 
 export default function About() {
   return (
@@ -46,7 +46,6 @@ export default function About() {
                     <Card content={item} main={true} />
                   </div>
                 ))}
-                {/* See more button */}
                 <div className="mt-16 flex justify-center">
                   <Link
                     href="/projects"

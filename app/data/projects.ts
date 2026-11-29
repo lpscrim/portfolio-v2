@@ -1,4 +1,17 @@
 const projects = [
+    {
+    title: "Daydreamteam",
+    slug: "daydreamteam",
+    brief:
+      "A bright, modern portfolio for a photographer that puts the work front and centre and makes contact easy.",
+    description:
+      "A clean, immersive portfolio that lets a photographer showcase their work at its best. The layout keeps the focus on the images, and clear paths to explore projects and get in touch make it easy for new clients. It feels polished and works smoothly on both desktop and mobile.",
+    img: "/projects/ddt2.webp",
+    vid: "/Vids/compressed/Ddt2.mp4",
+    url: "https://daydreamteam.co.uk",
+    date: "2026-11-25",
+    tech: ["Next.js", "Cloudinary"],
+  },
   {
     title: "Duncaan Holidays",
     slug: "duncaan-holidays",
@@ -22,27 +35,6 @@ const projects = [
     ],
   },
   {
-    title: "John Sloan Pottery",
-    slug: "john-sloan-pottery",
-    brief:
-      "An artist-led online shop with a gallery, custom mug builder, smooth checkout, and easy stock management.",
-    description:
-      "A welcoming online shop for a ceramic artist, built to make browsing and buying feel simple. Customers can explore the collection, customise a mug, and check out without confusion. The studio can manage stock, orders, and product updates in one place, while the site also stays in sync with Etsy so both shops reflect the same availability.",
-    img: "/projects/jsp1.webp",
-    vid: "/Vids/compressed/Jsp1.mp4",
-    url: "https://john-sloan-pottery.vercel.app/",
-    date: "2026-06-21",
-    tech: [
-      "Next.js 15",
-      "TypeScript",
-      "Tailwind CSS",
-      "Stripe Connect",
-      "Supabase",
-      "Resend",
-      "Etsy API",
-    ],
-  },
-  {
     title: "Anna Maia Art",
     slug: "anna-maia-art",
     brief:
@@ -52,7 +44,7 @@ const projects = [
     img: "/projects/ana1.webp",
     vid: "/Vids/compressed/Ana3.mp4",
     url: "https://annamaiaart.com",
-    date: "2026-04-25",
+    date: "2026-06-25",
     tech: [
       "Next.js 15",
       "TypeScript",
@@ -62,18 +54,27 @@ const projects = [
       "Resend",
     ],
   },
+
   {
-    title: "Daydreamteam",
-    slug: "daydreamteam",
+    title: "John Sloan Pottery",
+    slug: "john-sloan-pottery",
     brief:
-      "A bright, modern portfolio for a photographer that puts the work front and centre and makes contact easy.",
+      "An artist-led online shop with a gallery, custom mug builder, smooth checkout, and easy stock management.",
     description:
-      "A clean, immersive portfolio that lets a photographer showcase their work at its best. The layout keeps the focus on the images, and clear paths to explore projects and get in touch make it easy for new clients. It feels polished and works smoothly on both desktop and mobile.",
-    img: "/projects/ddt2.webp",
-    vid: "/Vids/compressed/Ddt2.mp4",
-    url: "https://daydreamteam.co.uk",
-    date: "2026-03-15",
-    tech: ["Next.js", "Cloudinary"],
+      "A welcoming online shop for a ceramic artist, built to make browsing and buying feel simple. Customers can explore the collection, customise a mug, and check out without confusion. The studio can manage stock, orders, and product updates in one place, while the site also stays in sync with Etsy so both shops reflect the same availability.",
+    img: "/projects/jsp1.webp",
+    vid: "/Vids/compressed/Jsp1.mp4",
+    url: "https://john-sloan-pottery.vercel.app/",
+    date: "2026-04-21",
+    tech: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Stripe Connect",
+      "Supabase",
+      "Resend",
+      "Etsy API",
+    ],
   },
   {
     title: "Hillside House",
