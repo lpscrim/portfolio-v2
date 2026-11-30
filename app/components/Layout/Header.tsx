@@ -121,17 +121,17 @@ export default function Header() {
           <div className="flex flex-col gap-y-2 pl-5 text-sm tracking-wide ">
             <Link
               href="/projects"
-              className="text-background/90 hover:text-background pop-up text-left active:translate-y-px transition-all duration-250 lowercase home-title"
+              className="text-background/90 hover:text-background pop-up text-left active:translate-y-px transition-all duration-250 lowercase"
             >
-              PROJECTS
+              projects
             </Link>
            
             <Link
               href="#contact"
               onClick={handleContactClick}
-              className="text-background/90 hover:text-background pop-up-3 text-left active:translate-y-px transition-all duration-250 lowercase home-title"
+              className="text-background/90 hover:text-background pop-up-3 text-left active:translate-y-px transition-all duration-250 lowercase"
             >
-              CONTACT
+              contact
             </Link>
           </div>
         )}
