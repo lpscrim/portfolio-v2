@@ -4,7 +4,6 @@ export const homeServices = [
   "Web Design",
   "E-Commerce",
   "SEO",
-  
 ];
 
 /** Full list used on the /services page */
