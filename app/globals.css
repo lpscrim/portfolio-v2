@@ -70,6 +70,17 @@ body {
   font-family: 'Karla', sans-serif;
 }
 
+#contact-form input:-webkit-autofill,
+#contact-form input:-webkit-autofill:hover,
+#contact-form input:-webkit-autofill:focus,
+#contact-form textarea:-webkit-autofill,
+#contact-form textarea:-webkit-autofill:hover,
+#contact-form textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgb(from var(--background) r g b / 0.8) inset;
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition: background-color 9999s ease-out;
+}
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Karla', sans-serif;

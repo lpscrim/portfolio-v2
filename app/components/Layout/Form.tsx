@@ -124,7 +124,7 @@ export default function Form() {
             <form
               onSubmit={handleSubmit}
               name="contact"
-              className="mx-auto mt-8 max-w-2xl sm:mt-14"
+              className="mx-auto mt-8 max-w-2xl sm:mt-12"
             >
               <input type="hidden" name="form-name" value="contact" />
               {/* Netlify honeypot — hidden from humans, traps bots */}
@@ -153,7 +153,7 @@ export default function Form() {
                       required
                       autoComplete="name"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export default function Form() {
                       type="text"
                       autoComplete="organization"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -194,7 +194,7 @@ export default function Form() {
                       required
                       autoComplete="email"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export default function Form() {
                       rows={4}
                       required
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export default function Form() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="see-more-link relative inline-block  text-background uppercase tracking-[0.2em] text-xs sm:text-base transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="see-more-link relative inline-block  text-background uppercase tracking-[0.2em] text-xs transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? "Sending..." : "Send"}
                   <span
@@ -234,7 +234,7 @@ export default function Form() {
                 </button>
                 <a
                   href="mailto:Lpscrim@gmail.com"
-                  className="cursor-pointer text-background/80 text-xs sm:text-base hover:text-background transition-colors duration-300"
+                  className="cursor-pointer text-background/80 text-xs sm:text-sm hover:text-background transition-colors duration-300"
                 >
                   Lpscrim@gmail.com
                 </a>
