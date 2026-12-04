@@ -67,10 +67,10 @@ export default async function ProjectPage({
       />
       <section
         id="projectPage"
-        className="max-w-7xl text-foreground mx-auto pt-16 pb-2 min-h-svh "
+        className="w-full max-w-8xl text-foreground mx-auto pt-16 pb-2 min-h-svh px-4 sm:px-8"
       >
-        <div className=" flex mb-16 flex-col gap-y-8">
-          <div className="relative w-full px-2 sm:px-8 sm:py-8 lg:px-12 lg:py-12 xl:px-24 xl:py-18 py-6 rounded-sm overflow-hidden">
+        <div className=" flex mb-16 flex-col gap-y-6">
+          <div className="relative w-full py-6 sm:py-12 rounded-xs overflow-hidden">
             {/* Background image */}
             <div
               className="absolute inset-0 w-full h-full bg-cover bg-center opacity-70"
@@ -87,19 +87,19 @@ export default async function ProjectPage({
               autoPlay
               loop
               muted
-              className="w-full rounded z-10 relative"
+              className="w-full max-w-6xl px-4 lg:px-12 rounded-xs  mx-auto z-10 relative"
             />
           </div>
           <div className="w-full flex flex-col gap-y-4">
-            <h1 className="text-xl sm:text-xl px-2 font-bold mb-4">
+            <h1 className="text-xl sm:text-xl font-bold">
               {project.title}
             </h1>
 
-            <p className="w-full px-4 sm:text-lg  whitespace-pre-line">
+            <p className="w-full lg:w-1/2 text-justify hyphens-auto sm:text-lg opacity-80 whitespace-pre-line">
               {project.description}
             </p>
             <div className="mt-6 flex flex-row justify-between w-full text-lg ">
-              <ul className="px-4">
+              <ul>
                 <li className="hover:opacity-100 opacity-75 transition-all duration-500">
                   <Link
                     href={project.url}
@@ -117,7 +117,7 @@ export default async function ProjectPage({
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col justify-end items-end gap-4  px-4 text-lg tracking-wider">
+              <div className="flex flex-col justify-end items-end gap-4 text-lg tracking-wider">
                 <Link
                   href={`/projects/${nextProject.slug}`}
                   className="group flex flex-col items-end text-right opacity-40 transition-all duration-500 hover:opacity-100 "
