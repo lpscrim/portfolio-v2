@@ -71,7 +71,7 @@ export default function Header() {
         {/* Name */}
         <div className="flex flex-1 text-base items-center">
           <Link href="/" className="header-link relative inline-block">
-            <span className={`block capitalize whitespace-nowrap tracking-wide mt-1 text-background/90 hover:text-background transition-all duration-500`}>
+            <span className={`block capitalize whitespace-nowrap tracking-wide mt-0.5 text-background/90 hover:text-background transition-all duration-500`}>
               lewis scrimgeour
             </span>
             <span
@@ -83,7 +83,7 @@ export default function Header() {
         {/* Desktop links / Mobile menu */}
         <div className="flex-1 flex justify-end items-center">
           <div className="hidden md:flex capitalize text-background/90 tracking-wide">
-            <div className=" gap-x-2 xl:gap-x-4 items-center mt-1 flex text-sm">
+            <div className=" gap-x-2 xl:gap-x-4 items-center mt-0.5 flex text-sm">
               <Link
                 href="/projects"
                 className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
