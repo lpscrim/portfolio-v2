@@ -99,7 +99,9 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleMobileMenu}
-              className="ml-auto inline-flex items-center justify-end z-999 cursor-pointer "
+              className="ml-auto inline-flex items-center justify-end z-999 cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <span className="sr-only">Open main menu</span>
               <NavIcon
@@ -113,28 +115,44 @@ export default function Header() {
       </nav>
       {/* Mobile dropdown menu */}
       <div
-        className={`md:hidden bg-foreground w-full overflow-hidden transition-all duration-500 ${
-          mobileMenuOpen ? "max-h-60 pb-2" : "max-h-0 py-0"
+        id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
+        className={`md:hidden grid w-full bg-foreground transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none ${
+          mobileMenuOpen
+            ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
-        {mobileMenuOpen && (
-          <div className="flex flex-col gap-y-2 pl-5 text-sm tracking-wide ">
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex flex-col gap-y-2 pb-2 pl-5 text-sm tracking-wide">
             <Link
               href="/projects"
-              className="text-background/90 hover:text-background pop-up text-left active:translate-y-px transition-all duration-250 lowercase"
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] duration-300 lowercase ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100"
+                  : "-translate-y-2 opacity-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "50ms" : "0ms" }}
             >
               projects
             </Link>
-           
+
             <Link
               href="#contact"
               onClick={handleContactClick}
-              className="text-background/90 hover:text-background pop-up-3 text-left active:translate-y-px transition-all duration-250 lowercase"
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] duration-300 lowercase ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100"
+                  : "-translate-y-2 opacity-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "125ms" : "0ms" }}
             >
               contact
             </Link>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

@@ -79,30 +79,6 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Animations */
 
-@keyframes popUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.pop-up {
-  animation: popUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.pop-up-2 {
-  animation: popUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  animation-delay: 75ms;
-}
-.pop-up-3 {
-  animation: popUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  animation-delay: 150ms;
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -171,9 +147,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pop-up,
-  .pop-up-2,
-  .pop-up-3,
   .fade-in,
   .fade-in-2,
   .bounce-in-right {

@@ -19,6 +19,28 @@ export default function Card({
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        setHasEnteredView(true);
+        observer.disconnect();
+      },
+      {
+        rootMargin: "0px 0px -10% 0px",
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   // IntersectionObserver-based animation for main cards
   useEffect(() => {
@@ -95,7 +117,11 @@ export default function Card({
     <div
       ref={cardRef}
       className={
-        "group w-full h-full  overflow-hidden rounded-xs hover:shadow-md cursor-pointer justify-center flex flex-col relative transition-all duration-400 ease-in-out " +
+        `group relative flex h-full w-full cursor-pointer flex-col justify-center overflow-hidden rounded-xs ` +
+        `transition-[opacity,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-md ` +
+        (hasEnteredView
+          ? "translate-y-0 opacity-100 "
+          : "translate-y-8 opacity-0 ") +
         (main && isActive ? "brightness-100" : "brightness-90")
       }
     >

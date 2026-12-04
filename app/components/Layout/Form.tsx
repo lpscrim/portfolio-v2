@@ -99,7 +99,7 @@ export default function Form() {
   return (
     <>
       <div ref={triggerRef} id="trigger"></div>
-      <div className="w-vw py-24 min-h-[90lvh] sm:pt-32 pb-8 sm:pb-24 bg-foreground z-65 overflow-hidden">
+      <div className="w-vw  py-24 min-h-[90lvh] sm:pt-32 pb-8 sm:pb-24 bg-foreground z-65 overflow-hidden">
         <section
           id="contact"
           ref={formRef}
