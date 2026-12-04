@@ -66,7 +66,7 @@ export default function Header() {
     >
       <nav
         aria-label="Global"
-        className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-2 h-13 sm:px-8 "
+        className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-4 h-13 sm:px-8 "
       >
         {/* Name */}
         <div className="flex flex-1 text-base items-center">
@@ -99,13 +99,14 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleMobileMenu}
-              className=" inline-flex z-999 cursor-pointer border"
+              className="ml-auto inline-flex items-center justify-end z-999 cursor-pointer "
             >
               <span className="sr-only">Open main menu</span>
               <NavIcon
                 open={mobileMenuOpen}
                 color="background"
-                hoverColor="background"              />
+                hoverColor="background"
+              />
             </button>
           </div>
         </div>
