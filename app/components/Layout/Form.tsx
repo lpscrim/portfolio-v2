@@ -99,11 +99,11 @@ export default function Form() {
   return (
     <>
       <div ref={triggerRef} id="trigger"></div>
-      <div className="w-vw  py-24 min-h-[90lvh] sm:pt-32 pb-8 sm:pb-24 bg-foreground z-65 overflow-hidden">
+      <div className="flex min-h-[90lvh] w-vw items-center justify-center overflow-hidden bg-foreground py-24 pb-8 sm:pt-32 sm:pb-24 z-65">
         <section
           id="contact"
           ref={formRef}
-          className="form-container pb-6 bg-foreground flex flex-col text-white/90 justify-center items-center"
+          className="form-container flex w-full flex-col items-center justify-center bg-foreground pb-6 text-white/90"
         >
           <h2 className="font-light text-xl sm:text-2xl pb-4">
             Let&apos;s Work Together
