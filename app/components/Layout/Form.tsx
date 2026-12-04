@@ -124,7 +124,7 @@ export default function Form() {
             <form
               onSubmit={handleSubmit}
               name="contact"
-              className="mx-auto mt-8 max-w-2xl sm:mt-12"
+              className="mx-auto mt-8 max-w-2xl"
             >
               <input type="hidden" name="form-name" value="contact" />
               {/* Netlify honeypot — hidden from humans, traps bots */}

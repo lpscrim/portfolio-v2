@@ -70,10 +70,14 @@ export default function Header() {
       >
         {/* Name */}
         <div className="flex flex-1 text-base items-center">
-          <Link href="/">
+          <Link href="/" className="header-link relative inline-block">
             <span className={`block capitalize whitespace-nowrap tracking-wide mt-1 text-background/90 hover:text-background transition-all duration-500`}>
               lewis scrimgeour
             </span>
+            <span
+              aria-hidden="true"
+              className="header-link-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
+            />
           </Link>
         </div>
         {/* Desktop links / Mobile menu */}
@@ -82,16 +86,24 @@ export default function Header() {
             <div className=" gap-x-2 xl:gap-x-4 items-center mt-1 flex text-sm">
               <Link
                 href="/projects"
-                className="hover:text-background rounded-xs px-2 transition-all duration-500"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
               >
                 projects
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
               </Link>
               <Link
                 href="#contact"
                 onClick={handleContactClick}
-                className="hover:text-background rounded-xs px-2 xl:px-2 transition-all duration-500"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 xl:px-2 transition-colors duration-500"
               >
                 contact
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
               </Link>
             </div>
           </div>
@@ -128,7 +140,7 @@ export default function Header() {
             <Link
               href="/projects"
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"
@@ -142,7 +154,7 @@ export default function Header() {
               href="#contact"
               onClick={handleContactClick}
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"

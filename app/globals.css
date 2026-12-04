@@ -157,6 +157,20 @@ h1, h2, h3, h4, h5, h6 {
   transform: scaleX(0);
 }
 
+.header-link .header-link-line {
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+.header-link:hover .header-link-line,
+.header-link:focus-visible .header-link-line {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-in,
   .fade-in-2,
@@ -164,7 +178,8 @@ h1, h2, h3, h4, h5, h6 {
     animation: none;
   }
 
-  .see-more-line {
+  .see-more-line,
+  .header-link-line {
     transition: none;
   }
 
