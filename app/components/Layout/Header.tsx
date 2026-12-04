@@ -66,18 +66,18 @@ export default function Header() {
     >
       <nav
         aria-label="Global"
-        className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-2 h-13 sm:px-8 xl:px-16"
+        className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-2 h-13 sm:px-8 "
       >
         {/* Name */}
         <div className="flex flex-1 text-base items-center">
           <Link href="/">
-            <span className={`block capitalize whitespace-nowrap pl-2 tracking-wide mt-1 text-background/90 hover:text-background transition-all duration-500`}>
+            <span className={`block capitalize whitespace-nowrap tracking-wide mt-1 text-background/90 hover:text-background transition-all duration-500`}>
               lewis scrimgeour
             </span>
           </Link>
         </div>
         {/* Desktop links / Mobile menu */}
-        <div className="flex-1 flex justify-end items-center sm:mr-2">
+        <div className="flex-1 flex justify-end items-center">
           <div className="hidden md:flex capitalize text-background/90 tracking-wide">
             <div className=" gap-x-2 xl:gap-x-4 items-center mt-1 flex text-sm">
               <Link
@@ -95,18 +95,17 @@ export default function Header() {
               </Link>
             </div>
           </div>
-          <div className="md:hidden flex items-center gap-x-4 xl:pr-10 mt-0.5">
+          <div className="md:hidden flex mt-0.5">
             <button
               type="button"
               onClick={toggleMobileMenu}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 -mr-5 lg:mr-0 z-999 cursor-pointer"
+              className=" inline-flex z-999 cursor-pointer border"
             >
               <span className="sr-only">Open main menu</span>
               <NavIcon
                 open={mobileMenuOpen}
                 color="background"
-                hoverColor="background"
-              />
+                hoverColor="background"              />
             </button>
           </div>
         </div>

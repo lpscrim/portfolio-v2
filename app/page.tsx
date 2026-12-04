@@ -45,7 +45,7 @@ export default function Home() {
       </div>
       <Header />
       <About />
-      <div className="z-50 relative min-h-svh bg-foreground">        
+      <div className="z-50 relative  bg-foreground">        
         <Form />
         <Footer />
       </div>

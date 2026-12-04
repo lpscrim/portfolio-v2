@@ -99,14 +99,14 @@ export default function Form() {
   return (
     <>
       <div ref={triggerRef} id="trigger"></div>
-      <div className="w-vw py-24 sm:pt-32 pb-8 sm:pb-24 bg-foreground z-65 overflow-hidden">
+      <div className="w-vw py-24 min-h-[90lvh] sm:pt-32 pb-8 sm:pb-24 bg-foreground z-65 overflow-hidden">
         <section
           id="contact"
           ref={formRef}
-          className="form-container pb-6 bg-foreground flex flex-col text-white justify-center items-center"
+          className="form-container pb-6 bg-foreground flex flex-col text-white/90 justify-center items-center"
         >
-          <h2 className="text-2xl sm:text-3xl pb-4">
-            Get in Touch
+          <h2 className="font-light text-xl sm:text-2xl pb-4">
+            Let&apos;s Work Together
           </h2>
           <div id="contact-form" className="w-full px-12 md:px-32 lg:px-38">
             {submitMessage && (
@@ -140,14 +140,15 @@ export default function Form() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="name"
-                    className="block text-sm/6 font-semibold text-background"
+                    className="block text-sm/6 font-semibold sr-only text-background"
                   >
                     Name
                   </label>
-                  <div className="mt-3.5">
+                  <div className="mt-2">
                     <input
                       id="name"
                       name="name"
+                      placeholder="Name"
                       type="text"
                       required
                       autoComplete="name"
@@ -160,14 +161,15 @@ export default function Form() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="company"
-                    className="block text-sm/6 font-semibold text-background"
+                    className="block text-sm/6 font-semibold sr-only text-background"
                   >
                     Company
                   </label>
-                  <div className="mt-3.5">
+                  <div className="mt-2">
                     <input
                       id="company"
                       name="company"
+                      placeholder="Company"
                       type="text"
                       autoComplete="organization"
                       disabled={isSubmitting}
@@ -179,14 +181,15 @@ export default function Form() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="email"
-                    className="block text-sm/6 font-semibold text-background"
+                    className="block text-sm/6 font-semibold sr-only text-background"
                   >
                     Email
                   </label>
-                  <div className="mt-3.5">
+                  <div className="mt-2">
                     <input
                       id="email"
                       name="email"
+                      placeholder="Email"
                       type="email"
                       required
                       autoComplete="email"
@@ -199,14 +202,15 @@ export default function Form() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="message"
-                    className="block text-sm/6 font-semibold text-background"
+                    className="block text-sm/6 font-semibold sr-only text-background"
                   >
                     Message
                   </label>
-                  <div className="mt-3.5">
+                  <div className="mt-2">
                     <textarea
                       id="message"
                       name="message"
+                      placeholder="Message"
                       rows={4}
                       required
                       disabled={isSubmitting}
