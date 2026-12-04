@@ -128,10 +128,10 @@ export default function Header() {
             <Link
               href="/projects"
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] duration-300 lowercase ${
+              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
-                  ? "translate-y-0 opacity-100"
-                  : "-translate-y-2 opacity-0"
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
               }`}
               style={{ transitionDelay: mobileMenuOpen ? "50ms" : "0ms" }}
             >
@@ -142,10 +142,10 @@ export default function Header() {
               href="#contact"
               onClick={handleContactClick}
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] duration-300 lowercase ${
+              className={`text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
-                  ? "translate-y-0 opacity-100"
-                  : "-translate-y-2 opacity-0"
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
               }`}
               style={{ transitionDelay: mobileMenuOpen ? "125ms" : "0ms" }}
             >
