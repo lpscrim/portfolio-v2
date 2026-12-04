@@ -1,9 +1,6 @@
 "use client";
-import { useRef, useEffect, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { type ReactNode } from "react";
+import { useInView } from "./useInView";
 
 interface Props {
   children: ReactNode;
@@ -12,31 +9,18 @@ interface Props {
 }
 
 export default function AnimateIn({ children, delay = 0, className }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo(
-      ref.current,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        delay,
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 90%",
-          toggleActions: "play none none none",
-        },
-      }
-    );
-  }, [delay]);
+  const { ref, hasEnteredView } = useInView<HTMLDivElement>();
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      className={`${className ?? ""} transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${
+        hasEnteredView
+          ? "translate-y-0 opacity-100"
+          : "translate-y-12 opacity-0"
+      }`}
+      style={{ transitionDelay: hasEnteredView ? `${delay * 1000}ms` : "0ms" }}
+    >
       {children}
     </div>
   );

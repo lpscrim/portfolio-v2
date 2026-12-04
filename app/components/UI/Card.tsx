@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
+import { useInView } from "./useInView";
 
 export default function Card({
   content,
@@ -16,33 +17,10 @@ export default function Card({
   };
   main?: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const { ref: cardRef, hasEnteredView } = useInView<HTMLDivElement>();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
-  const [hasEnteredView, setHasEnteredView] = useState(false);
 
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-
-        setHasEnteredView(true);
-        observer.disconnect();
-      },
-      {
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.1,
-      }
-    );
-
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-
-  // IntersectionObserver-based animation for main cards
   useEffect(() => {
     if (!main) return;
 
@@ -79,7 +57,7 @@ export default function Card({
         video.pause();
       }
     };
-  }, [main]);
+  }, [cardRef, main]);
 
   // Mouse-over animation for non-main cards
   useEffect(() => {
@@ -111,17 +89,17 @@ export default function Card({
       card.removeEventListener("mouseenter", handleMouseEnter);
       card.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [main]);
+  }, [cardRef, main]);
 
   return (
     <div
       ref={cardRef}
       className={
         `group relative flex h-full w-full cursor-pointer flex-col justify-center overflow-hidden rounded-xs ` +
-        `transition-[opacity,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-md ` +
+        `transition-[opacity,translate,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-md ` +
         (hasEnteredView
           ? "translate-y-0 opacity-100 "
-          : "translate-y-8 opacity-0 ") +
+          : "translate-y-12 opacity-0 ") +
         (main && isActive ? "brightness-100" : "brightness-90")
       }
     >
@@ -156,10 +134,10 @@ export default function Card({
           style={{ position: "relative", zIndex: 10 }}
         >
           <div className="text-base -mt-2 lg:-mt-6 w-full justify-center flex">
-            <div className={`md:text-xl inline-block ` + (main ? "group-hover:bg-background/60 transition-all duration-600" : "")} >
+            <div className={`md:text-xl inline-block ` + (main ? "transition-colors duration-600 group-hover:bg-background/60" : "")} >
               <h2
                 className={
-                  ` px-3 transition-all duration-600 text-sm sm:text-base font-medium` +
+                  ` px-3 text-sm sm:text-base font-medium` +
                   (main ? " text-foreground font-semibold" : " text-background")
                 }
               >
