@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function useInView<T extends HTMLElement>() {
+export function useInView<T extends HTMLElement>(enabled = true) {
   const ref = useRef<T>(null);
   const [hasEnteredView, setHasEnteredView] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const element = ref.current;
     if (!element) return;
 
@@ -25,7 +27,7 @@ export function useInView<T extends HTMLElement>() {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [enabled]);
 
-  return { ref, hasEnteredView };
+  return { ref, hasEnteredView: !enabled || hasEnteredView };
 }

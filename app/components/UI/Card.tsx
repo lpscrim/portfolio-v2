@@ -17,7 +17,7 @@ export default function Card({
   };
   main?: boolean;
 }) {
-  const { ref: cardRef, hasEnteredView } = useInView<HTMLDivElement>();
+  const { ref: cardRef, hasEnteredView } = useInView<HTMLDivElement>(Boolean(main));
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
 
