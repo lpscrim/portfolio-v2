@@ -1,24 +1,94 @@
-const projects = [
-    {
+export type Project = {
+  title: string;
+  slug: string;
+  /** One or two sentences, used on cards and as the meta description. */
+  brief: string;
+  /** The client, the problem and what was built. Paragraphs split on blank lines. */
+  description: string;
+  /** Key features, shown as a list on the project page. */
+  highlights: string[];
+  /** What Lewis did on the project. */
+  role: string;
+  img: string;
+  vid?: string;
+  url: string;
+  /** Shown next to the link when a project is not fully launched. */
+  status?: string;
+  date: string;
+  tech: string[];
+  /** Position on the homepage (1 = first). Leave out to keep it off the homepage. */
+  featured?: number;
+  /** Archived projects are hidden from the site, the sitemap and static paths. */
+  archived?: boolean;
+};
+
+const allProjects: Project[] = [
+  {
     title: "Daydreamteam",
     slug: "daydreamteam",
     brief:
-      "A bright, modern portfolio for a photographer that puts the work front and centre and makes contact easy.",
+      "My own photography portfolio. New work goes live by uploading a folder of images, without touching code.",
     description:
-      "A clean, immersive portfolio that lets a photographer showcase their work at its best. The layout keeps the focus on the images, and clear paths to explore projects and get in touch make it easy for new clients. It feels polished and works smoothly on both desktop and mobile.",
+      "Daydreamteam is where I publish my own photography, so it doubles as a test bed for how I like to present visual work: large images, little clutter and nothing between the viewer and the photographs.\n\nEach project is a folder of images in cloud storage with a short description file alongside it. The site reads those folders, so adding or reordering a series is an upload rather than a code change, and a secure refresh link clears the cache straight afterwards.",
+    highlights: [
+      "Projects built automatically from cloud image folders",
+      "Optional description file per project",
+      "On-demand cache refresh after uploads",
+      "Generated sitemap, robots.txt and social sharing tags",
+    ],
+    role: "Photography, design and build",
     img: "/projects/ddt2.webp",
     vid: "/Vids/compressed/Ddt2.mp4",
     url: "https://daydreamteam.co.uk",
     date: "2026-11-25",
-    tech: ["Next.js", "Cloudinary"],
+    tech: ["Next.js 16", "TypeScript", "Cloudinary"],
+    featured: 6,
   },
   {
-    title: "Duncaan Holidays",
+    title: "NAS",
+    slug: "nas",
+    brief:
+      "A Shopify storefront for a fashion label, with my own front end, customer accounts and a homepage the client runs from Shopify.",
+    description:
+      "NAS is a fashion label with a small, carefully chosen catalogue. They wanted a storefront that felt more like an editorial site than a standard Shopify theme, while keeping Shopify for products, stock and checkout.\n\nI built a custom Next.js front end on the Shopify Storefront API. Colour swatches, collections and an outfits section show each complete look and link to the individual pieces. The homepage hero carousel, editorial feature and collections are all edited in Shopify Admin, so the team never needs a separate CMS. Shoppers sign in with an emailed code and manage orders, addresses and returns without leaving the site.\n\nThe store is built ahead of the brand's launch; a separate coming-soon site is live in the meantime.",
+    highlights: [
+      "Custom storefront on the Shopify Storefront API",
+      "Colour variant swatches and an outfits section linking each piece",
+      "Hero carousel (image or video) and editorial blocks edited in Shopify Admin",
+      "On-site customer accounts: orders, addresses and returns",
+      "Shopify-hosted checkout and webhook-driven cache refresh",
+      "Separate coming-soon site for the pre-launch period",
+    ],
+    role: "Design and build of the storefront and coming-soon site",
+    img: "/projects/nas1.webp",
+    url: "https://nas.studio",
+    status: "Brand launching soon",
+    date: "2026-11-26",
+    tech: [
+      "Next.js 16",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Shopify Storefront API",
+      "Shopify Customer Account API",
+    ],
+    featured: 4,
+  },
+  {
+    title: "Dun Caan Holidays",
     slug: "duncaan-holidays",
     brief:
-      "A polished holiday rental website with easy-to-navigate property pages, online booking, and a simple admin area for updates.",
+      "A booking site for holiday accommodation on the Isle of Skye: guests book and pay directly, and the owners run everything from their own admin area.",
     description:
-      "A straightforward holiday rental website designed to help guests browse properties, check availability, and book with confidence. The site makes it easy to explore rooms and listings, while the owner can update property details, pricing, and content through a simple admin area without needing technical help.",
+      "Dun Caan Holidays runs holiday accommodation on the Isle of Skye. The owners wanted guests to book direct rather than relying only on booking platforms, and to stop depending on a developer for every change to their site.\n\nThe site has a page for each property, grouped room listings and a booking flow that takes payment through Stripe. Bookings stay in sync with their Beds24 channel manager. Behind a secure login, the owners edit every section of the site, upload and reorder photos, set prices, and view or cancel bookings from a dashboard.",
+    highlights: [
+      "Direct bookings with Stripe payments",
+      "Beds24 sync, so bookings match the channel manager",
+      "Admin area for content, photos, prices and site settings",
+      "Booking dashboard with cancellations",
+      "Rich-text editing for property, room and host sections",
+      "Contact form emails and a sitemap built from live properties",
+    ],
+    role: "Design and build, including the booking system and admin area",
     img: "/projects/Dch.webp",
     vid: "/Vids/compressed/Dch.mp4",
     url: "https://www.duncaanholidays.com",
@@ -26,138 +96,197 @@ const projects = [
     tech: [
       "Next.js 16",
       "TypeScript",
-      "Tailwind CSS",
+      "Tailwind CSS 4",
       "Prisma",
       "PostgreSQL",
       "NextAuth",
       "Stripe",
+      "Beds24",
       "Cloudinary",
+      "Resend",
     ],
+    featured: 3,
   },
   {
     title: "Anna Maia Art",
     slug: "anna-maia-art",
     brief:
-      "A calm, premium art shop that makes it easy to browse work, manage orders, and keep the sales process simple.",
+      "A shop and portfolio for an artist, with payments paid straight into her own Stripe account and an admin area to run it all herself.",
     description:
-      "A beautifully simple shop for an artist who wants to sell paintings and prints with less friction. Visitors can browse by collection, add pieces to a cart, and complete their purchase smoothly. The site also gives the artist a straightforward way to manage products, inventory, and order updates without needing a complicated setup behind the scenes.",
+      "Anna Maia sells original artwork and prints. She needed a shop that showed the work beautifully and that she could run without help: adding new pieces, keeping stock right and following up orders.\n\nVisitors browse by category, open pieces in a swipeable viewer and pay through an embedded Stripe checkout. Payments go straight to Anna's own Stripe account. Stock is held as soon as checkout starts and released if a payment is cancelled, so nothing sells twice. Her admin area handles products, images, orders and the homepage and about text, and she gets an email for every sale.",
+    highlights: [
+      "Gallery with categories, filters and a swipeable photo viewer",
+      "Embedded Stripe checkout, paid directly into the artist's own account",
+      "Stock held during checkout and restored on cancellation",
+      "Shipping recalculated by destination country",
+      "Admin area for products, images, orders and page content",
+      "Order notification emails",
+    ],
+    role: "Design and build",
     img: "/projects/ana1.webp",
     vid: "/Vids/compressed/Ana3.mp4",
     url: "https://annamaiaart.com",
     date: "2026-06-25",
     tech: [
-      "Next.js 15",
+      "Next.js 16",
       "TypeScript",
-      "Tailwind CSS",
-      "Stripe Connect",
+      "Tailwind CSS 4",
+      "Framer Motion",
       "Supabase",
+      "Stripe Connect",
       "Resend",
     ],
+    featured: 1,
   },
-
   {
     title: "John Sloan Pottery",
     slug: "john-sloan-pottery",
     brief:
-      "An artist-led online shop with a gallery, custom mug builder, smooth checkout, and easy stock management.",
+      "An online shop for a potter, with a custom mug builder and stock kept in sync with his Etsy shop.",
     description:
-      "A welcoming online shop for a ceramic artist, built to make browsing and buying feel simple. Customers can explore the collection, customise a mug, and check out without confusion. The studio can manage stock, orders, and product updates in one place, while the site also stays in sync with Etsy so both shops reflect the same availability.",
+      "John Sloan already sells on Etsy and wanted a shop of his own without having to keep two sets of stock up to date.\n\nThe site syncs with Etsy, so stock matches across both shops. Customers browse the collection, design their own mug by choosing shape, glaze and colour, and pay through an embedded Stripe checkout. From his admin area John manages products, images, the mug builder options, orders and page content.",
+    highlights: [
+      "Custom mug builder: shape, glaze and colour",
+      "Etsy integration, so stock stays in sync across both shops",
+      "Embedded Stripe checkout with stock held during payment",
+      "Admin area for products, mug options, orders and page content",
+      "Gallery with filters and a swipeable photo viewer",
+    ],
+    role: "Design and build",
     img: "/projects/jsp1.webp",
     vid: "/Vids/compressed/Jsp1.mp4",
     url: "https://john-sloan-pottery.vercel.app/",
+    status: "Built, launching soon",
     date: "2026-04-21",
     tech: [
-      "Next.js 15",
+      "Next.js 16",
       "TypeScript",
-      "Tailwind CSS",
-      "Stripe Connect",
+      "Tailwind CSS 4",
+      "Framer Motion",
       "Supabase",
+      "Stripe",
       "Resend",
       "Etsy API",
     ],
+    featured: 2,
   },
   {
     title: "Hillside House",
     slug: "hillside-house",
     brief:
-      "A warm, welcoming website for a holiday cottage with room details, guest info, and a smoother booking journey.",
+      "A website for a holiday home in Elgol on the Isle of Skye, with live Google reviews and booking through Airbnb.",
     description:
-      "A polished marketing and booking website for a self-catering property on the Isle of Skye. It gives visitors a clear overview of the accommodation, showcases the rooms with photography, and makes it easy to ask questions or begin the booking process. The result is a website that feels friendly, professional, and easy to trust.",
+      "Hillside House is a holiday home in Elgol on the Isle of Skye, looking out over the Cuillin. The owners wanted a site of their own that does justice to the house and its setting, instead of relying only on a listing page.\n\nThe site shows the house, each room and the area around it, and pulls in the latest Google reviews so guests see real feedback. Booking links go straight to the Airbnb listing the owners already manage.",
+    highlights: [
+      "Live Google reviews, with review structured data for search",
+      "Rooms page and a guide to the setting",
+      "Booking links to the existing Airbnb listing",
+      "Smooth scrolling and a mobile-first layout",
+    ],
+    role: "Design and build",
     img: "/projects/hls.webp",
     vid: "/Vids/compressed/Hls.mp4",
     url: "https://hillsidehouseelgol.com",
     date: "2025-12-01",
-    tech: ["Next.js", "Guesty API"],
+    tech: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Lenis", "Google Reviews"],
   },
-
   {
     title: "Shopify Kiosk QR",
     slug: "shopify-kiosk",
     brief:
-      "A customer-friendly kiosk system that lets shoppers scan a QR code, browse products, and pay on their own phone.",
+      "A kiosk mode for a university's Shopify shop: customers browse on an in-store screen, then scan a QR code to pay on their own phone.",
     description:
-      "A practical in-store solution designed to make shopping feel faster and more convenient. Customers can scan a QR code, view the product range on their phone, and complete their purchase without waiting at a till. It also helps the business track customer activity and keep the buying process organised across multiple store locations.",
+      "A university merchandise shop wanted an in-store screen where customers could browse the range, without the screen ever taking payments or exposing accounts.\n\nI added a kiosk mode to their Shopify theme. On the kiosk, customers can search, open products and fill a basket. At checkout a QR code appears instead, and scanning it moves the basket to the customer's own phone to pay. Account, contact, checkout and express-payment links are blocked on the kiosk, and the basket clears after a set time without use. Staff configure everything in the Shopify theme editor.\n\nI also packaged it as an install kit, so the same kiosk can be added to other Horizon themes.",
+    highlights: [
+      "QR handoff: the basket moves to the shopper's phone for checkout",
+      "Account, contact and payment routes locked on the kiosk",
+      "Inactivity timer that clears the basket",
+      "Optional lock to a single collection or landing page",
+      "Configured from the Shopify theme editor",
+      "Reusable install kit for other Horizon themes",
+    ],
+    role: "Development of the kiosk feature and install kit",
     img: "/projects/kio1.webp",
     vid: "/Vids/compressed/Kio.mp4",
     url: "https://merch.herts.ac.uk",
     date: "2025-10-05",
-    tech: ["Shopify Liquid", "JS", "QR Code API"],
+    tech: ["Shopify Liquid", "JavaScript", "Horizon theme"],
+    featured: 5,
+  },
+  {
+    title: "Cioch",
+    slug: "cioch",
+    brief:
+      "A new website for an established Scottish outdoor clothing maker, covering made-to-measure and ready-to-wear orders.",
+    description:
+      "Cioch makes outdoor clothing in Scotland, both made to measure and ready to wear. Their site needed to explain both ways of ordering, and to cover the detail customers ask about, such as materials, sizing and aftercare.\n\nThe new site has product pages, separate Perfect Fit (made to measure) and Off The Peg ordering routes, a gallery, and guide pages on materials, sizes, aftercare and reproofing.",
+    highlights: [
+      "Product catalogue and detailed product pages",
+      "Separate Perfect Fit and Off The Peg ordering routes",
+      "Guide pages on materials, sizing, aftercare and reproofing",
+      "Image gallery and a responsive layout",
+    ],
+    role: "Design and build",
+    img: "/projects/cio1.webp",
+    vid: "/Vids/compressed/Cio.mp4",
+    url: "https://cioch-direct.co.uk",
+    date: "2025-05-13",
+    tech: ["Next.js 16", "TypeScript", "Lenis"],
   },
 
+  // Archived: hidden from the site, kept for reference.
   {
     title: "No Grout About It",
     slug: "no-grout-about-it",
-    brief:
-      "A cleaner, more confident website for a tiling business that makes services and previous work easier to understand.",
-    description:
-      "A full website refresh for a tiling company that needed a stronger online presence. The new design makes it easier for visitors to understand the services on offer, view finished work, and get in touch. The team can also update content and images in a simple way without needing technical support.",
+    brief: "A website refresh for a tiling business.",
+    description: "A website refresh for a tiling company, with content managed in Sanity CMS.",
+    highlights: [],
+    role: "Design and build",
     img: "/projects/gro1.webp",
     vid: "/Vids/compressed/Gro.mp4",
     url: "https://nogroutaboutit.netlify.app",
     date: "2025-09-09",
     tech: ["Next.js", "Sanity CMS"],
+    archived: true,
   },
-
-  {
-    title: "Cioch",
-    slug: "cioch",
-    brief:
-      "A refreshed outdoor brand website with clearer browsing, stronger search visibility, and easier content updates.",
-    description:
-      "A website refresh for an established Scottish outdoor clothing brand. The aim was to make the site easier to browse, improve how it appears in search results, and give the team a simple way to update product imagery and content. The result is a cleaner, more consistent brand presence across devices.",
-    img: "/projects/cio1.webp",
-    vid: "/Vids/compressed/Cio.mp4",
-    url: "https://cioch-direct.co.uk",
-    date: "2025-05-13",
-    tech: ["Next.js", "Sanity CMS"],
-  },
-
   {
     title: "Profile v.1",
     slug: "profile-v1",
-    brief:
-      "A lightweight personal portfolio focused on speed, clarity, and a straightforward experience.",
-    description:
-      "A simple, fast portfolio built using the fundamentals of the web. It keeps the experience clean and accessible while still feeling polished, and it performs extremely well because it avoids unnecessary complexity. The result is a site that feels quick, dependable, and easy to navigate.",
+    brief: "My first personal portfolio, in plain HTML, CSS and JavaScript.",
+    description: "A lightweight personal portfolio built with plain HTML, CSS and JavaScript.",
+    highlights: [],
+    role: "Design and build",
     img: "/projects/prof1.webp",
     vid: "/Vids/compressed/Pro.mp4",
     url: "https://lpscrim.netlify.app",
     date: "2024-01-20",
     tech: ["HTML", "CSS", "JS"],
+    archived: true,
   },
-
   {
     title: "Lampman",
     slug: "lampman",
-    brief:
-      "A simple online shop for an antique lighting business, designed to make browsing and buying straightforward.",
-    description:
-      "An online shop built to help an antiques business sell pieces more easily. The site makes it simple to browse stock, understand what is available, and complete purchases without a lot of friction. It also gives the business a cleaner way to keep products and stock levels up to date.",
+    brief: "An online shop for an antique lighting business.",
+    description: "An online shop for an antique lighting business, with Stripe payments.",
+    highlights: [],
+    role: "Design and build",
     img: "/projects/lmp1.webp",
     vid: "/Vids/compressed/Lmp.mp4",
     url: "https://lampman.netlify.app",
     date: "2023-06-06",
     tech: ["Next.js", "Stripe API"],
+    archived: true,
   },
 ];
+
+/** Live projects, newest first. Used by the projects page, project pages and sitemap. */
+const projects = allProjects
+  .filter((p) => !p.archived)
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+/** Homepage projects, strongest first. */
+export const featuredProjects = projects
+  .filter((p) => p.featured !== undefined)
+  .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+
 export default projects;

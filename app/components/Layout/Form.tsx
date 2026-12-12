@@ -233,10 +233,10 @@ export default function Form() {
                   />
                 </button>
                 <a
-                  href="mailto:Lpscrim@gmail.com"
+                  href="mailto:hello@lewisscrimgeour.com"
                   className="cursor-pointer text-background/80 text-xs sm:text-sm hover:text-background transition-colors duration-300"
                 >
-                  Lpscrim@gmail.com
+                  hello@lewisscrimgeour.com
                 </a>
               </div>
             </form>

@@ -71,10 +71,10 @@ export default function Contact() {
             <ul>
               <li>
                 <Link
-                  href="mailto:hello@lpscrim.proton.me"
+                  href="mailto:hello@lewisscrimgeour.com"
                   className="cursor-pointer text-background/80 text-sm hover:text-background transition-colors duration-300"
                 >
-                  lpscrim@proton.me
+                  hello@lewisscrimgeour.com
                 </Link>
               </li>
               <li>

@@ -1,183 +1,101 @@
-# Lewis Scrimgeour Web Design Portfolio
+# Lewis Scrimgeour: Web Design & Development
 
-This is a [Next.js](https://nextjs.org) portfolio project for Lewis Scrimgeour, a web designer and developer specializing in modern, responsive, and user-friendly websites.
+Portfolio site for Lewis Scrimgeour, a freelance web designer and developer on the Isle of Skye who builds online shops, booking sites and portfolios for artists, makers and independent businesses.
+
+**Live:** https://lewisscrimgeour.com
 
 ## Features
 
-- **Modern Next.js 14 App Router** architecture
-- **Custom Parallax Effects** for hero and projects sections
-- **Animated UI** with GSAP and ScrollTrigger
-- **Responsive Design** with Tailwind CSS
-- **Photography Gallery** and project showcases
-- **Contact Form** with Netlify integration
-- **Smooth Scrolling** using Lenis
-- **Custom Animations** and transitions
-- **Accessible and SEO-friendly**
+- **Parallax hero and projects page**, with layered artwork moved on scroll by a custom hook
+- **Featured work** on the homepage in a curated order; the projects page lists everything newest first
+- **Case study pages** for each project: video preview, write-up, key features, role, tech and live link
+- **About me** section with a portrait and a call to action
+- **Google reviews**, fetched on the server from the Places API, cached for a day and shown in the site's own design
+- **Contact form** that slides out from under the page, using Netlify Forms with a honeypot field
+- **Smooth scrolling** with Lenis, plus GSAP ScrollTrigger animations
+- **SEO:** per-page metadata, canonical URLs, JSON-LD (`ProfessionalService` and `CreativeWork`), a generated sitemap and robots.txt, and Open Graph and Twitter images
+- **Accessibility:** reduced-motion support, keyboard-accessible navigation and form labels
 
-## Getting Started
+## Tech stack
 
-First, install dependencies:
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Netlify.
+
+## Getting started
 
 ```sh
 npm install
-# or
-yarn install
-```
-
-Then, run the development server:
-
-```sh
+cp .env.local.example .env.local   # optional, for Google reviews
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+Open http://localhost:3000.
 
-## Project Structure
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
+| `npm run deadcode:check` | Find unused files and exports with Knip |
+
+## Managing content
+
+### Projects: `app/data/projects.ts`
+
+Each project has a `title`, `slug`, `brief` (card text and meta description), `description` (blank lines start new paragraphs), `highlights`, `role`, `img`, optional `vid`, `url`, optional `status` and a `date` (`YYYY-MM-DD`).
+
+- **Homepage order:** set `featured: 1`, `2`, `3`… Projects without `featured` appear only on the projects page.
+- **Projects page:** always sorted by `date`, newest first.
+- **Archive a project:** set `archived: true`. It is removed from the site, the sitemap and the generated pages, but the entry stays in the file.
+- **Media:** images go in `public/projects/`, videos in `public/Vids/compressed/`. If there is no `vid`, the image is shown instead.
+
+### About me: `app/components/Sections/Home/AboutMe.tsx`
+
+Set `portrait` to your photo, e.g. `/about/lewis.webp` (portrait orientation, roughly 4:5).
+
+### Google reviews: `app/lib/googleReviews.ts`
+
+1. In Google Cloud, enable **Places API (New)** and create an API key restricted to that API.
+2. Find your Business Profile's place ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+3. Set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` and in Netlify's environment variables.
+
+The key is only used on the server. Reviews refresh at most once a day. Google returns up to 5 reviews, in its own "most relevant" order. If the API isn't configured, the section falls back to `app/data/reviews.ts`, and it's hidden when both are empty.
+
+### Contact form
+
+`app/components/Layout/Form.tsx` posts to `/contact.html`. Netlify detects that file at build time and records the submissions. Set where notification emails go in Netlify under **Forms > Form notifications**.
+
+## Project structure
 
 ```
-portfolio-v2/
-  app/
-    components/
-      Layout/           # Header, Footer, Form components
-      Sections/         # Home, Photo, Projects sections
-      UI/              # Card, Button, NavIcon components
-      Animation/       # Clock animation component
-      Functions/       # LenisScroll utility
-    data/
-      projects.tsx     # Project data
-    photo/
-      page.tsx         # Photography page
-    projects/
-      [slug]/          # Dynamic project pages
-      page.tsx         # Projects listing page
-    globals.css        # Global styles and animations
-    layout.tsx         # Root layout
-    page.tsx           # Home page
-  public/
-    fonts/             # Custom fonts (Ballmer)
-    photos/            # Photography gallery images
-    projects/          # Project thumbnails
-    Layered/           # Parallax layer images
-    Vids/              # Project demo videos
-  package.json
-  postcss.config.mjs
-  next.config.ts
-  tailwind.config.ts
-  tsconfig.json
-  eslint.config.mjs
+app/
+  components/
+    Layout/       Header, Footer, Form
+    Sections/     Home (Hero, About, AboutMe, Reviews), Projects (parallax container, list)
+    UI/           Card, Button, NavIcon, AnimateIn, useInView
+    Functions/    LenisScroll, useParallax
+  data/           projects.ts, reviews.ts, services.ts
+  lib/            site.ts (site URL), googleReviews.ts, socialImage.tsx
+  projects/       /projects and /projects/[slug]
+  page.tsx        Homepage
+  layout.tsx      Root layout and metadata
+public/
+  Layered/        Parallax layers
+  projects/       Project images
+  Vids/           Project preview videos
+  fonts/          Karla, Ballmer
 ```
 
-## Key Components
+## Design tokens
 
-### Pages
-- [`app/page.tsx`](app/page.tsx) - Home page with Hero and About sections
-- [`app/projects/page.tsx`](app/projects/page.tsx) - Projects showcase page
-- [`app/photo/page.tsx`](app/photo/page.tsx) - Photography gallery page
-- [`app/projects/[slug]/page.tsx`](app/projects/[slug]/page.tsx) - Individual project detail pages
-
-### Layout Components
-- [`app/components/Layout/Header.tsx`](app/components/Layout/Header.tsx) - Navigation header with mobile menu
-- [`app/components/Layout/Footer.tsx`](app/components/Layout/Footer.tsx) - Footer with social links
-- [`app/components/Layout/Form.tsx`](app/components/Layout/Form.tsx) - Contact form with Netlify integration
-
-### Section Components
-- [`app/components/Sections/Home/Hero.tsx`](app/components/Sections/Home/Hero.tsx) - Hero section with parallax effect
-- [`app/components/Sections/Home/About.tsx`](app/components/Sections/Home/About.tsx) - About section with featured projects
-- [`app/components/Sections/Projects/ProjectContainer.tsx`](app/components/Sections/Projects/ProjectContainer.tsx) - Projects container with parallax
-- [`app/components/Sections/Projects/Proj.tsx`](app/components/Sections/Projects/Proj.tsx) - Projects grid component
-- [`app/components/Sections/Photo/Photo.tsx`](app/components/Sections/Photo/Photo.tsx) - Photography gallery with load more
-
-### UI Components
-- [`app/components/UI/Card.tsx`](app/components/UI/Card.tsx) - Project card with video preview
-- [`app/components/UI/Button.tsx`](app/components/UI/Button.tsx) - Reusable button component
-- [`app/components/UI/NavIcon.tsx`](app/components/UI/NavIcon.tsx) - Hamburger menu icon
-
-### Animation
-- [`app/components/Animation/Clock.tsx`](app/components/Animation/Clock.tsx) - Interactive clock animation
-- [`app/components/Functions/LenisScroll.tsx`](app/components/Functions/LenisScroll.tsx) - Smooth scroll integration
-
-### Data
-- [`app/data/projects.tsx`](app/data/projects.tsx) - Project portfolio data with details, images, and videos
-
-## Technologies Used
-
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS, CSS Modules
-- **Animations**: GSAP, ScrollTrigger, Lenis
-- **Forms**: Netlify Forms
-- **Icons & Images**: Next.js Image optimization
-- **Type Safety**: TypeScript
-- **Linting**: ESLint with Next.js config
-
-## Features in Detail
-
-### Parallax Effects
-The portfolio features custom parallax scrolling effects implemented with vanilla JavaScript in both the Hero section and Projects showcase, creating dynamic visual depth as users scroll.
-
-### Responsive Design
-Fully responsive design using Tailwind CSS breakpoints (sm, md, lg, xl, 2xl) ensuring optimal viewing on all devices from mobile to 4K displays.
-
-### Photography Gallery
-Dynamic photography gallery with lazy loading, responsive grid layout (2-3 columns depending on screen size), and "Show more/less" functionality.
-
-### Project Showcase
-Interactive project cards featuring:
-- Video preview on hover/scroll
-- Brief description overlay
-- Dynamic slug-based routing
-- Detailed project pages with full descriptions, tech stack, and links
-
-### Smooth Scrolling
-Integrated Lenis smooth scrolling library with GSAP ScrollTrigger for enhanced scroll experience and trigger-based animations.
-
-### Contact Form
-Netlify-integrated contact form with:
-- Form validation
-- Success/error messaging
-- Accessibility features
-- Mobile-responsive layout
-
-## Styling
-
-The project uses a custom color theme defined in [`app/globals.css`](app/globals.css):
-
-- **Background**: `#fdfdfc` (light cream)
-- **Foreground**: `#141414` (dark)
-- **Primary**: `#6C9A8B` (sage green)
-- **Secondary**: `#32726d` (teal)
-- **Accent**: `#e9d7d3` (blush)
-- **Button**: `#864d34` (rust brown)
-
-Custom font "Ballmer" is used for headings via the `.home-title` class.
+Defined in `app/globals.css`: background `#f2f2ec`, foreground `#0b0b0b`, primary `#6C9A8B`, secondary `#32726d`, accent `#e9d7d3`, button `#864d34`. Body text is set in Karla, and the hero and display headings use Ballmer (`.home-title`).
 
 ## Deployment
 
-Deploy easily on [Vercel](https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app-readme):
-
-```sh
-npm run build
-npm run start
-```
-
-## Performance
-
-- **Image Optimization**: Next.js Image component for automatic optimization
-- **Code Splitting**: Automatic code splitting with Next.js
-- **Dynamic Imports**: Lazy loading of components
-- **CSS Optimization**: Purged unused styles with Tailwind CSS
-
-## Browser Support
-
-- Modern browsers with ES6+ support
-- Graceful degradation for older browsers (site remains functional without JavaScript)
-- Webkit scrollbar styling for enhanced custom scrollbars
-
-## License
-
-&copy; 2025 Lewis Scrimgeour. All rights reserved.
+The site is deployed on Netlify. `netlify.toml` redirects the old `lpscrim.com` domain to `lewisscrimgeour.com`.
 
 ## Contact
 
-For inquiries or collaborations, visit the [contact form](#contact) on the website or email at Lpscrim@gmail.com.
+hello@lewisscrimgeour.com · [LinkedIn](https://www.linkedin.com/in/lewis-scrimgeour-13389b243/) · [GitHub](https://github.com/lpscrim)
+
+© Lewis Scrimgeour. All rights reserved.

@@ -1,8 +1,10 @@
 import Card from "../../UI/Card";
 import Link from "next/link";
-import projects from "../../../data/projects";
+import { featuredProjects } from "../../../data/projects";
 import AnimateIn from "../../UI/AnimateIn";
-const content = projects.slice(0, 5);
+import AboutMe from "./AboutMe";
+import Reviews from "./Reviews";
+const content = featuredProjects;
 
 export default function About() {
   return (
@@ -17,7 +19,7 @@ export default function About() {
             <p
               className="mx-auto max-w-4xl text-lg lg:text-xl xl:leading-10 sm:text-center text-left"
             >
-              A web design and development studio, working with businesses and individuals to build modern, responsive, and easy-to-use websites.
+              I design and build websites for artists, makers and independent businesses: online shops, booking sites and portfolios that you can run yourself.
             </p>
           </AnimateIn>
         </div>
@@ -25,7 +27,7 @@ export default function About() {
         <div className="w-full pb-32 sm:px-6 lg:px-10">
           <div>
             <div className="hidden max-w-6xl mx-auto text-foreground bg-background/0">
-              <h2 className="sr-only">Recent Works</h2>
+              <h2 className="sr-only">Selected work</h2>
             </div>
             <div className="max-w-6xl mx-auto text-foreground flex flex-col gap-16 lg:gap-32">
               {content.map((item) => (
@@ -41,8 +43,8 @@ export default function About() {
                   href="/projects"
                   className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
                 >
-                  See more
-                  <span className="sr-only"> web design projects</span>
+                  All projects
+                  <span className="sr-only"> by Lewis Scrimgeour</span>
                   <span
                     aria-hidden="true"
                     className="see-more-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
@@ -52,6 +54,8 @@ export default function About() {
             </div>
           </div>
         </div>
+        <AboutMe />
+        <Reviews />
       </section>
     </div>
   );

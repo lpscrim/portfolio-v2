@@ -4,7 +4,7 @@ import { siteUrl } from "@/app/lib/site";
 
 const title = "Web Design & Development Projects | Lewis Scrimgeour";
 const description =
-  "Recent web design and development projects by Lewis Scrimgeour, a freelance developer based on the Isle of Skye — from holiday rental sites to portfolios and web apps.";
+  "Recent web design and development projects by Lewis Scrimgeour, a freelance developer based on the Isle of Skye: online shops for artists and makers, booking sites, Shopify storefronts and portfolios.";
 
 export const metadata: Metadata = {
   title,
