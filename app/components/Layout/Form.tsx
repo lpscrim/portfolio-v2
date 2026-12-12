@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { track } from "@vercel/analytics";
-import { projectTypes, timelines } from "../../data/contactOptions";
+import { budgets, projectTypes, timelines } from "../../data/contactOptions";
 gsap.registerPlugin(ScrollTrigger);
 
 const inputClass =
@@ -36,6 +36,7 @@ export default function Form() {
 
       track("Contact form submitted", {
         projectType: String(data.projectType || "Not given"),
+        budget: String(data.budget || "Not given"),
         timeline: String(data.timeline || "Not given"),
       });
       setStatus({ ok: true, text: "Thank you, your message has been sent. I'll be in touch soon." });
@@ -204,7 +205,7 @@ export default function Form() {
                   </div>
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label htmlFor="projectType" className="sr-only">
                     Project type
                   </label>
@@ -218,6 +219,28 @@ export default function Form() {
                     >
                       <option value="">Project type</option>
                       {projectTypes.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="budget" className="sr-only">
+                    Budget
+                  </label>
+                  <div className="mt-2">
+                    <select
+                      id="budget"
+                      name="budget"
+                      defaultValue=""
+                      disabled={isSubmitting}
+                      className={inputClass}
+                    >
+                      <option value="">Budget</option>
+                      {budgets.map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>
