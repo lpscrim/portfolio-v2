@@ -12,8 +12,9 @@ export default function Card({
     slug: string;
     description: string;
     img: string;
-    vid: string;
+    vid?: string;
     brief?: string;
+    status?: string;
   };
   main?: boolean;
 }) {
@@ -119,15 +120,25 @@ export default function Card({
 
         {/* Content */}
         <div className="px-2 py-2 md:px-4 md:py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-12 relative items-center justify-center flex z-10 ">
-          <video
-            ref={videoRef}
-            className="w-full h-auto object-cover rounded-xs overflow-hidden"
-            src={content.vid}
-            preload="none"
-            muted
-            playsInline
-            poster={content.img}
-          />
+          {content.vid ? (
+            <video
+              ref={videoRef}
+              className="w-full h-auto object-cover rounded-xs overflow-hidden"
+              src={content.vid}
+              preload="none"
+              muted
+              playsInline
+              poster={content.img}
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={content.img}
+              alt={`${content.title} website`}
+              loading="lazy"
+              className="w-full h-auto object-cover rounded-xs overflow-hidden"
+            />
+          )}
         </div>
         <div
           className={`px-4 py-1 sm:px-6`}
@@ -145,6 +156,16 @@ export default function Card({
               </h2>
             </div>
           </div>
+          {main && content.brief && (
+            <p className="mx-auto max-w-2xl px-3 pt-2 pb-4 text-center text-sm sm:text-base text-foreground/70">
+              {content.brief}
+              {content.status && (
+                <span className="block pt-1 text-xs uppercase tracking-[0.2em] text-foreground/50">
+                  {content.status}
+                </span>
+              )}
+            </p>
+          )}
         </div>
       </Link>
     </div>

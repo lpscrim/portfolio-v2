@@ -13,7 +13,7 @@ const jsonLd = {
   description:
     "Freelance web designer and developer based on the Isle of Skye, building fast, modern websites with Next.js and React for clients across Scotland, the UK and beyond.",
   url: siteUrl,
-  email: "Lpscrim@gmail.com",
+  email: "hello@lewisscrimgeour.com",
   founder: { "@type": "Person", name: "Lewis Scrimgeour" },
   address: {
     "@type": "PostalAddress",
