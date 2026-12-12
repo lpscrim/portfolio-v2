@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
+import { useInView } from "./useInView";
 
 export default function Card({
   content,
@@ -11,16 +12,16 @@ export default function Card({
     slug: string;
     description: string;
     img: string;
-    vid: string;
+    vid?: string;
     brief?: string;
+    status?: string;
   };
   main?: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const { ref: cardRef, hasEnteredView } = useInView<HTMLDivElement>(Boolean(main));
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isActive, setIsActive] = useState(false);
 
-  // IntersectionObserver-based animation for main cards
   useEffect(() => {
     if (!main) return;
 
@@ -57,7 +58,7 @@ export default function Card({
         video.pause();
       }
     };
-  }, [main]);
+  }, [cardRef, main]);
 
   // Mouse-over animation for non-main cards
   useEffect(() => {
@@ -89,19 +90,23 @@ export default function Card({
       card.removeEventListener("mouseenter", handleMouseEnter);
       card.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [main]);
+  }, [cardRef, main]);
 
   return (
     <div
       ref={cardRef}
       className={
-        "group w-full h-full overflow-hidden rounded-sm hover:shadow-md cursor-pointer justify-center flex flex-col relative transition-all duration-500 ease-in-out " +
+        `group relative flex h-full w-full cursor-pointer flex-col justify-center overflow-hidden rounded-xs ` +
+        `transition-[opacity,translate,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-md ` +
+        (hasEnteredView
+          ? "translate-y-0 opacity-100 "
+          : "translate-y-12 opacity-0 ") +
         (main && isActive ? "brightness-100" : "brightness-90")
       }
     >
       <Link href={"/projects/" + content.slug} className="w-full h-full">
         <div
-          className={"absolute -inset-8 bg-cover bg-center blur-2xl opacity-60"}
+          className={"absolute -inset-8 bg-cover bg-center blur-3xl opacity-60"}
           style={{ backgroundImage: `url(${content.img})` }}
         />
         <div
@@ -109,38 +114,60 @@ export default function Card({
             `absolute inset-0 w-full h-full ` +
             (main
               ? "bg-background/60"
-              : " bg-foreground/60")
+              : " bg-foreground/70")
           }
         />
 
         {/* Content */}
-        <div className="px-4 py-4 md:px-6 md:py-6 lg:px-12 lg:py-8 xl:px-16 xl:py-8 relative items-center justify-center flex z-10 ">
-          <video
-            ref={videoRef}
-            className="w-full h-auto object-cover rounded-sm aspect-video"
-            src={content.vid}
-            preload="metadata"
-            muted
-            playsInline
-            poster={content.img}
-          />
+        <div className="px-2 py-2 md:px-4 md:py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-12 relative items-center justify-center flex z-10 ">
+          {content.vid ? (
+            <video
+              ref={videoRef}
+              className="w-full h-auto object-cover rounded-xs overflow-hidden"
+              src={content.vid}
+              preload="none"
+              muted
+              playsInline
+              poster={content.img}
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={content.img}
+              alt={`${content.title} website`}
+              width={1600}
+              height={1000}
+              loading="lazy"
+              className="w-full h-auto object-cover rounded-xs overflow-hidden"
+            />
+          )}
         </div>
         <div
-          className={`px-4 py-2 sm:px-6`}
+          className={`px-4 py-1 sm:px-6`}
           style={{ position: "relative", zIndex: 10 }}
         >
-          <div className="text-base -mt-4 w-full justify-center flex">
-            <div className={`md:text-xl inline-block rounded-xs ` + (main ? "group-hover:bg-background transition-all duration-700" : "")} >
+          <div className="text-base -mt-2 lg:-mt-6 w-full justify-center flex">
+            <div className={`md:text-xl inline-block ` + (main ? "transition-colors duration-600 group-hover:bg-background/60" : "")} >
               <h2
                 className={
-                  `group-hover:bg-foreground/5 px-4 py-0.5 transition-all duration-700 text-lg sm:text-xl` +
-                  (main ? " text-foreground" : " text-background home-title lowercase")
+                  ` px-3 text-sm sm:text-base font-medium` +
+                  (main ? " text-foreground font-semibold" : " text-background")
                 }
               >
                 {content.title}
               </h2>
             </div>
           </div>
+          {main && content.brief && (
+            <p className="mx-auto max-w-2xl px-3 pt-2 pb-4 text-center text-sm sm:text-base text-foreground/70">
+              {content.brief}
+              {content.status && (
+                <span className="block pt-1 text-xs uppercase tracking-[0.2em] text-foreground/60">
+                  {content.status}
+                </span>
+              )}
+            </p>
+          )}
         </div>
       </Link>
     </div>

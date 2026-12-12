@@ -1,15 +1,36 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import LenisScroll from "./components/Functions/LenisScroll";
+import { Analytics } from "@vercel/analytics/next";
+import { siteUrl } from "./lib/site";
 
 
 
+
+const title = "Lewis Scrimgeour | Web Designer & Developer, Isle of Skye";
+const description =
+  "Freelance web designer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses worldwide.";
 
 export const metadata: Metadata = {
-  title: "Lewis Scrimgeour | Web Design & Development",
-  description: "Portfolio of Lewis Scrimgeour - Modern web design and development.",
-  keywords: ["web designer", "web design", "web development", "web developer", "Next.js", "React", "portfolio"],
-  metadataBase: new URL("https://lpscrim.com"),
+  title,
+  description,
+  keywords: [
+    "web designer",
+    "web design",
+    "web development",
+    "web developer",
+    "freelance web developer",
+    "web designer Isle of Skye",
+    "web design Scotland",
+    "web developer Scotland",
+    "website design for artists",
+    "online shop website",
+    "holiday let website",
+    "Shopify developer Scotland",
+  ],
+  authors: [{ name: "Lewis Scrimgeour", url: siteUrl }],
+  creator: "Lewis Scrimgeour",
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
@@ -24,16 +45,17 @@ export const metadata: Metadata = {
   ],
   
   openGraph: {
-    title: "Lewis Scrimgeour - Web Design & Development",
-    description: "Portfolio of Lewis Scrimgeour - Modern web design and development.",
-    url: "https://lpscrim.com",
+    title,
+    description,
+    url: siteUrl,
     siteName: "Lewis Scrimgeour Portfolio",
+    locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lewis Scrimgeour | Web Design & Development",
-    description: "Portfolio of Lewis Scrimgeour - Modern web design and development.",
+    title,
+    description,
   },
   
   // Robots
@@ -62,6 +84,7 @@ export default function RootLayout({
       >
         <LenisScroll />
         <div className="flex-1 flex flex-col bg-foreground/5">{children}</div>
+        <Analytics />
       </body>
     </html>
   );

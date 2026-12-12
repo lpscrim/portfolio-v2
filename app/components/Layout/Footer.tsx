@@ -2,17 +2,24 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-foreground text-background lg:pt-8 pb-8 xl:pt-24 text-center z-50 max-w-8xl mx-auto px-2 sm:px-8 xl:px-16">
+    <footer className="w-full bg-foreground text-background pt-4 pb-4  max-w-8xl text-center z-50 max-w-8xl mx-auto px-2 sm:px-8 ">
       <div className="w-full mx-auto  flex flex-col md:flex-row-reverse justify-between items-center">
         {/*Copyright*/}
         <div>
           <p className="text-sm">
             &copy; {new Date().getFullYear()} Lewis Scrimgeour. All rights
             reserved.
+            {" · "}
+            <Link
+              href="/privacy"
+              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+            >
+              Privacy
+            </Link>
           </p>
         </div>
         {/* Social Links */}
-        <div className="flex justify-center gap-6 mt-16 md:mt-0">
+        <div className="flex justify-center gap-6 mt-8 md:mt-0">
           <a
             href="https://github.com/lpscrim"
             target="_blank"

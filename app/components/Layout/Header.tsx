@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import NavIcon from "../UI/NavIcon";
-import Clock from "../Animation/Clock";
 
 export default function Header() {
   const [isFixed, setIsFixed] = useState(false);
@@ -66,46 +65,64 @@ export default function Header() {
     >
       <nav
         aria-label="Global"
-        className="relative max-w-8xl text-xl xl:text-2xl mx-auto flex w-full items-center overflow-hidden justify-between px-2 h-13 sm:px-8 xl:px-16"
+        className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-4 h-13 sm:px-8 "
       >
         {/* Name */}
-        <div className="flex flex-1 items-center">
-          <Link href="/">
-            <h2 className={` home-title whitespace-nowrap pl-2 tracking-wide mt-1.5 text-background/90 hover:text-background transition-all duration-500`}>
+        <div className="flex flex-1 text-base items-center">
+          <Link href="/" className="header-link relative inline-block">
+            <span className={`block capitalize whitespace-nowrap tracking-wide mt-0.5 text-background/90 hover:text-background transition-all duration-500`}>
               lewis scrimgeour
-            </h2>
+            </span>
+            <span
+              aria-hidden="true"
+              className="header-link-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
+            />
           </Link>
         </div>
-        {/* Clock */}
-        <div className="flex-1 flex justify-start md:justify-center items-center">
-          <div className={`hidden ${isFixed ? 'opacity-100' : 'opacity-0'} `}>
-            <Clock />
-          </div>
-        </div>
         {/* Desktop links / Mobile menu */}
-        <div className="flex-1 flex justify-end items-center sm:mr-2">
-          <div className="hidden md:flex  home-title text-background/90 tracking-wide">
-            <div className=" gap-x-2 xl:gap-x-4 items-center mt-1.5 flex">
+        <div className="flex-1 flex justify-end items-center">
+          <div className="hidden md:flex capitalize text-background/90 tracking-wide">
+            <div className=" gap-x-2 xl:gap-x-4 items-center mt-0.5 flex text-sm">
               <Link
                 href="/projects"
-                className="hover:text-background rounded-xs px-2 transition-all duration-500"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
               >
                 projects
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
+              </Link>
+              <Link
+                href="/#about-me"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
+              >
+                about
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
               </Link>
               <Link
                 href="#contact"
                 onClick={handleContactClick}
-                className="hover:text-background rounded-xs px-2 xl:px-2 transition-all duration-500"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 xl:px-2 transition-colors duration-500"
               >
                 contact
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
               </Link>
             </div>
           </div>
-          <div className="md:hidden flex items-center gap-x-4 xl:pr-10 mt-0.5">
+          <div className="md:hidden flex mt-0.5">
             <button
               type="button"
               onClick={toggleMobileMenu}
-              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 -mr-5 lg:mr-0 z-999 cursor-pointer"
+              className="ml-auto inline-flex items-center justify-end z-999 cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <span className="sr-only">Open main menu</span>
               <NavIcon
@@ -119,28 +136,58 @@ export default function Header() {
       </nav>
       {/* Mobile dropdown menu */}
       <div
-        className={`md:hidden bg-foreground w-full overflow-hidden transition-all duration-500 ${
-          mobileMenuOpen ? "max-h-60 py-2" : "max-h-0 py-0"
+        id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
+        className={`md:hidden grid w-full bg-foreground transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none ${
+          mobileMenuOpen
+            ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
-        {mobileMenuOpen && (
-          <div className="flex flex-col gap-y-2 pl-5 text-lg tracking-wide ">
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex flex-col gap-y-2 pb-2 pl-5 text-sm tracking-wide">
             <Link
               href="/projects"
-              className="text-background/90 hover:text-background pop-up text-left active:translate-y-px transition-all duration-250 lowercase home-title"
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "50ms" : "0ms" }}
             >
-              PROJECTS
+              projects
             </Link>
-           
+
+            <Link
+              href="/#about-me"
+              onClick={() => setMobileMenuOpen(false)}
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "90ms" : "0ms" }}
+            >
+              about
+            </Link>
+
             <Link
               href="#contact"
               onClick={handleContactClick}
-              className="text-background/90 hover:text-background pop-up-3 text-left active:translate-y-px transition-all duration-250 lowercase home-title"
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "130ms" : "0ms" }}
             >
-              CONTACT
+              contact
             </Link>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

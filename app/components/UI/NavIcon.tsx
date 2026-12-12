@@ -12,8 +12,8 @@ export default function NavIcon( { open, color, hoverColor } : { open: boolean, 
   return (
     <div
       id="nav-icon"
-      className={`${styles.navIcon} ${open ? styles.open : ""}`}
-      style={{ position: "relative", scale: "0.8"
+      className={` ${styles.navIcon} ${open ? styles.open : ""}`}
+      style={{ position: "relative", scale: "0.6"
        }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
