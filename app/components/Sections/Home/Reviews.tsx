@@ -41,6 +41,7 @@ export default async function Reviews() {
     : manualReviews.map((r) => ({
         quote: r.quote,
         name: r.name,
+        rating: r.rating,
         project: r.project,
         slug: r.slug,
       }));
