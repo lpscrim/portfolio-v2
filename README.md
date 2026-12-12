@@ -18,7 +18,7 @@ Portfolio site for Lewis Scrimgeour, a freelance web designer and developer on t
 
 ## Tech stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Netlify.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Anime.js, Lenis, Knip, Netlify.
 
 ## Getting started
 
