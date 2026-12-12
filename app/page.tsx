@@ -12,7 +12,7 @@ const jsonLd = {
   "@id": `${siteUrl}/#business`,
   name: "Lewis Scrimgeour - Web Design & Development",
   description:
-    "Freelance web designer and developer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses across Scotland and the UK.",
+    "Freelance web designer and developer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses in Scotland, the UK and worldwide.",
   url: siteUrl,
   email: "hello@lewisscrimgeour.com",
   founder: { "@type": "Person", name: "Lewis Scrimgeour" },
@@ -26,6 +26,7 @@ const jsonLd = {
     { "@type": "Place", name: "Scottish Highlands" },
     { "@type": "Country", name: "Scotland" },
     { "@type": "Country", name: "United Kingdom" },
+    "Worldwide",
   ],
   knowsAbout: [
     "Web design",

@@ -8,7 +8,7 @@ import { siteUrl } from "./lib/site";
 
 const title = "Lewis Scrimgeour | Web Designer & Developer, Isle of Skye";
 const description =
-  "Freelance web designer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses across the UK.";
+  "Freelance web designer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses worldwide.";
 
 export const metadata: Metadata = {
   title,

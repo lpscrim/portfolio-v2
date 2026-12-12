@@ -38,7 +38,8 @@ export default function AboutMe() {
           <p className="text-base lg:text-lg leading-relaxed">
             I design and build websites for artists, makers and independent businesses: online
             shops, booking sites and portfolios. You deal with one person from the first
-            conversation to launch, and the design and the code are both done by me.
+            conversation to launch, and the design and the code are both done by me. I work with
+            clients across the UK and abroad, all remotely.
           </p>
           <p className="text-base lg:text-lg leading-relaxed">
             Most of my clients want to run their site themselves, so I build in the tools for

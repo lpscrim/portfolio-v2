@@ -28,7 +28,7 @@ export function renderSocialImage() {
         </div>
         <div style={{ display: "flex", fontSize: 40, justifyContent: "space-between" }}>
           <span>Lewis Scrimgeour</span>
-          <span style={{ color: "#E8998D" }}>Isle of Skye · Scotland · UK</span>
+          <span style={{ color: "#E8998D" }}>Isle of Skye · Working worldwide</span>
         </div>
       </div>
     ),
