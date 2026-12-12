@@ -21,22 +21,19 @@ export default function Hero() {
           {/* Title */}
           <h1
             className="home-title -mt-22 lg:-mt-32 brightness-200 text-background text-3xl sm:text-4xl lg:text-5xl pt-0 pb-1 px-2 sm:pt-1 sm:pb-2 lg:px-3 border-3 sm:border-4 lg:border-5 border-background/80 hover:border-background/0 transition-all rounded-md fade-in duration-700 cursor-pointer "
-            tabIndex={0}
-            onClick={() =>
-              document
-                .getElementById("about")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
+          >
+            <a
+              href="#about"
+              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
+              onClick={(e) => {
                 e.preventDefault();
                 document
                   .getElementById("about")
                   ?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-          >
-            lewis scrimgeour
+              }}
+            >
+              lewis scrimgeour
+            </a>
           </h1>
         </div>
 

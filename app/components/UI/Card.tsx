@@ -135,6 +135,8 @@ export default function Card({
             <img
               src={content.img}
               alt={`${content.title} website`}
+              width={1600}
+              height={1000}
               loading="lazy"
               className="w-full h-auto object-cover rounded-xs overflow-hidden"
             />
@@ -160,7 +162,7 @@ export default function Card({
             <p className="mx-auto max-w-2xl px-3 pt-2 pb-4 text-center text-sm sm:text-base text-foreground/70">
               {content.brief}
               {content.status && (
-                <span className="block pt-1 text-xs uppercase tracking-[0.2em] text-foreground/50">
+                <span className="block pt-1 text-xs uppercase tracking-[0.2em] text-foreground/60">
                   {content.status}
                 </span>
               )}

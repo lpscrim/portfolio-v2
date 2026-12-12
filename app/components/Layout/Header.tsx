@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import NavIcon from "../UI/NavIcon";
-import Clock from "../Animation/Clock";
 
 export default function Header() {
   const [isFixed, setIsFixed] = useState(false);
@@ -95,6 +94,16 @@ export default function Header() {
                 />
               </Link>
               <Link
+                href="/#about-me"
+                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
+              >
+                about
+                <span
+                  aria-hidden="true"
+                  className="header-link-line absolute right-2 -bottom-0.5 left-2 h-px origin-left bg-current"
+                />
+              </Link>
+              <Link
                 href="#contact"
                 onClick={handleContactClick}
                 className="header-link relative inline-block hover:text-background rounded-xs px-2 xl:px-2 transition-colors duration-500"
@@ -151,6 +160,20 @@ export default function Header() {
             </Link>
 
             <Link
+              href="/#about-me"
+              onClick={() => setMobileMenuOpen(false)}
+              tabIndex={mobileMenuOpen ? undefined : -1}
+              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+                mobileMenuOpen
+                  ? "translate-y-0 opacity-100 duration-200"
+                  : "-translate-y-2 opacity-0 duration-0"
+              }`}
+              style={{ transitionDelay: mobileMenuOpen ? "90ms" : "0ms" }}
+            >
+              about
+            </Link>
+
+            <Link
               href="#contact"
               onClick={handleContactClick}
               tabIndex={mobileMenuOpen ? undefined : -1}
@@ -159,7 +182,7 @@ export default function Header() {
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"
               }`}
-              style={{ transitionDelay: mobileMenuOpen ? "125ms" : "0ms" }}
+              style={{ transitionDelay: mobileMenuOpen ? "130ms" : "0ms" }}
             >
               contact
             </Link>
