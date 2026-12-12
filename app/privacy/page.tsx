@@ -33,8 +33,8 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-semibold text-foreground pt-4">What I collect</h2>
           <p>
-            If you use the contact form, I receive the name, company, email address and message you
-            enter. If you email me directly, I receive your email address and anything you include
+            If you use the contact form, I receive the name, company, email address, project
+            details, website link and message you enter. If you email me directly, I receive your email address and anything you include
             in the email.
           </p>
 
@@ -48,8 +48,8 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-semibold text-foreground pt-4">Who processes it</h2>
           <p>
-            The website is hosted by Netlify, which also receives and stores contact form
-            submissions on my behalf. Netlify may process this data outside the UK, under its own
+            The website is hosted by Vercel. Contact form messages are sent to my inbox by Resend,
+            an email delivery service. Both may process data outside the UK, under their own
             safeguards for international transfers.
           </p>
 
@@ -61,7 +61,11 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="text-xl font-semibold text-foreground pt-4">Cookies and tracking</h2>
-          <p>This website doesn&apos;t use cookies or tracking for advertising.</p>
+          <p>
+            This website doesn&apos;t use cookies or tracking for advertising. I use Vercel Web
+            Analytics to count visits and enquiries. It doesn&apos;t use cookies, and it
+            doesn&apos;t identify you or follow you across other websites.
+          </p>
 
           <h2 className="text-xl font-semibold text-foreground pt-4">Your rights</h2>
           <p>
