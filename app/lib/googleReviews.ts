@@ -4,7 +4,7 @@
  * Runs on the server only, so the API key never reaches the browser.
  * Results are cached and refreshed at most once a day (see REVALIDATE_SECONDS).
  *
- * Env vars (set in .env.local and in Netlify > Site configuration > Environment variables):
+ * Env vars (set in .env.local and in Vercel > Project > Settings > Environment Variables):
  *   GOOGLE_PLACES_API_KEY  - a key restricted to "Places API (New)"
  *   GOOGLE_PLACE_ID        - your Business Profile's place ID, e.g. "ChIJ..."
  *

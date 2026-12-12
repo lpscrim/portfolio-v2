@@ -5,8 +5,37 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // Old domain
+      ...["lpscrim.com", "www.lpscrim.com"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://lewisscrimgeour.com/:path*",
+        permanent: true,
+      })),
+      // Archived projects
+      ...["lampman", "profile-v1", "no-grout-about-it"].map((slug) => ({
+        source: `/projects/${slug}`,
+        destination: "/projects",
+        permanent: true,
+      })),
+    ];
+  },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          },
+        ],
+      },
       {
         source: "/fonts/(.*)",
         headers: [

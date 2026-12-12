@@ -2,48 +2,52 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { track } from "@vercel/analytics";
+import { projectTypes, timelines } from "../../data/contactOptions";
 gsap.registerPlugin(ScrollTrigger);
+
+const inputClass =
+  "block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50";
 export default function Form() {
   const formRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setStatus(null);
 
     const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    // Convert FormData to URL-encoded string
-    const formParams = new URLSearchParams();
-    formData.forEach((value, key) => {
-      if (typeof value === "string") {
-        formParams.append(key, value);
-      } else if (value instanceof File) {
-        formParams.append(key, value.name);
-      }
-    });
+    const data = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const response = await fetch("/contact.html", {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formParams.toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
+      const result = await response.json().catch(() => ({}));
 
-      if (response.ok) {
-        setSubmitMessage("Thank you! Your message has been sent.");
-        form.reset();
-      } else {
-        throw new Error("Form submission failed");
+      if (!response.ok) {
+        throw new Error(result.error || "Sorry, your message couldn't be sent. Please try again.");
       }
+
+      track("Contact form submitted", {
+        projectType: String(data.projectType || "Not given"),
+        timeline: String(data.timeline || "Not given"),
+      });
+      setStatus({ ok: true, text: "Thank you, your message has been sent. I'll be in touch soon." });
+      form.reset();
     } catch (error) {
-      setSubmitMessage(
-        "Sorry, there was an error sending your message. Please try again."
-      );
-      console.log("error:" + error);
+      setStatus({
+        ok: false,
+        text:
+          error instanceof Error
+            ? error.message
+            : "Sorry, your message couldn't be sent. Please try again.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -109,25 +113,26 @@ export default function Form() {
             Let&apos;s Work Together
           </h2>
           <div id="contact-form" className="w-full px-12 md:px-32 lg:px-38">
-            {submitMessage && (
-              <div
-                className={`mx-auto mt-4 max-w-2xl text-center p-4 rounded-xs ${
-                  submitMessage.includes("Thank you")
-                    ? "bg-green-100 text-green-800"
-                    : "bg-red-100 text-red-800"
-                }`}
-              >
-                {submitMessage}
-              </div>
-            )}
+            <div aria-live="polite">
+              {status && (
+                <p
+                  className={`mx-auto mt-4 max-w-xl text-center text-sm px-4 py-3 rounded-xs border ${
+                    status.ok
+                      ? "border-primary/60 text-background"
+                      : "border-secondary/80 text-accent"
+                  }`}
+                >
+                  {status.text}
+                </p>
+              )}
+            </div>
 
             <form
               onSubmit={handleSubmit}
               name="contact"
               className="mx-auto mt-8 max-w-xl"
             >
-              <input type="hidden" name="form-name" value="contact" />
-              {/* Netlify honeypot — hidden from humans, traps bots */}
+              {/* Honeypot: hidden from people, filled in by bots */}
               <input
                 type="text"
                 name="bot-field"
@@ -153,7 +158,7 @@ export default function Form() {
                       required
                       autoComplete="name"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -173,7 +178,7 @@ export default function Form() {
                       type="text"
                       autoComplete="organization"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -194,7 +199,69 @@ export default function Form() {
                       required
                       autoComplete="email"
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="projectType" className="sr-only">
+                    Project type
+                  </label>
+                  <div className="mt-2">
+                    <select
+                      id="projectType"
+                      name="projectType"
+                      defaultValue=""
+                      disabled={isSubmitting}
+                      className={inputClass}
+                    >
+                      <option value="">Project type</option>
+                      {projectTypes.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="timeline" className="sr-only">
+                    Timeline
+                  </label>
+                  <div className="mt-2">
+                    <select
+                      id="timeline"
+                      name="timeline"
+                      defaultValue=""
+                      disabled={isSubmitting}
+                      className={inputClass}
+                    >
+                      <option value="">Timeline</option>
+                      {timelines.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="website" className="sr-only">
+                    Current website (optional)
+                  </label>
+                  <div className="mt-2">
+                    <input
+                      id="website"
+                      name="website"
+                      placeholder="Current website (optional)"
+                      type="text"
+                      inputMode="url"
+                      autoComplete="url"
+                      disabled={isSubmitting}
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -214,7 +281,7 @@ export default function Form() {
                       rows={4}
                       required
                       disabled={isSubmitting}
-                      className="block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className={inputClass}
                     />
                   </div>
                 </div>

@@ -11,14 +11,14 @@ Portfolio site for Lewis Scrimgeour, a freelance web designer and developer on t
 - **Case study pages** for each project: video preview, write-up, key features, role, tech and live link
 - **About me** section with a portrait and a call to action
 - **Google reviews**, fetched on the server from the Places API, cached for a day and shown in the site's own design
-- **Contact form** that slides out from under the page, using Netlify Forms with a honeypot field
+- **Contact form** that slides out from under the page, with project type, timeline and website fields, sent to your inbox through Resend (honeypot spam protection)
 - **Smooth scrolling** with Lenis, plus GSAP ScrollTrigger animations
 - **SEO:** per-page metadata, canonical URLs, JSON-LD (`ProfessionalService` and `CreativeWork`), a generated sitemap and robots.txt, and Open Graph and Twitter images
 - **Accessibility:** reduced-motion support, keyboard-accessible navigation and form labels
 
 ## Tech stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Knip, Netlify.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, Knip, Vercel (hosting and Web Analytics), Resend.
 
 ## Getting started
 
@@ -57,13 +57,17 @@ Set `portrait` to your photo, e.g. `/about/lewis.webp` (portrait orientation, ro
 
 1. In Google Cloud, enable **Places API (New)** and create an API key restricted to that API.
 2. Find your Business Profile's place ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
-3. Set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` and in Netlify's environment variables.
+3. Set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` in `.env.local` and in the Vercel project's environment variables.
 
 The key is only used on the server. Reviews refresh at most once a day. Google returns up to 5 reviews, in its own "most relevant" order. If the API isn't configured, the section falls back to `app/data/reviews.ts`, and it's hidden when both are empty.
 
 ### Contact form
 
-`app/components/Layout/Form.tsx` posts to `/contact.html`. Netlify detects that file at build time and records the submissions. Set where notification emails go in Netlify under **Forms > Form notifications**.
+`app/components/Layout/Form.tsx` posts to `app/api/contact/route.ts`, which checks the fields and emails the enquiry to you through [Resend](https://resend.com), with your reply going straight to the sender. Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (on a domain verified in Resend) and optionally `CONTACT_TO_EMAIL`. The dropdown options are in `app/data/contactOptions.ts`.
+
+### Analytics
+
+Vercel Web Analytics (cookie-free) is added in `app/layout.tsx`. Each successful enquiry is recorded as a `Contact form submitted` custom event, with the project type and timeline. Turn on Web Analytics in the Vercel project's **Analytics** tab.
 
 ## Project structure
 
@@ -92,7 +96,7 @@ Defined in `app/globals.css`: background `#f2f2ec`, foreground `#0b0b0b`, primar
 
 ## Deployment
 
-The site is deployed on Netlify. `netlify.toml` redirects the old `lpscrim.com` domain to `lewisscrimgeour.com`.
+The site is deployed on Vercel. Redirects (the old `lpscrim.com` domain and archived projects) and security headers are set in `next.config.ts`.
 
 ## Contact
 

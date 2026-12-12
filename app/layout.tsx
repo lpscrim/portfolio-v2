@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import LenisScroll from "./components/Functions/LenisScroll";
+import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "./lib/site";
 
 
@@ -83,6 +84,7 @@ export default function RootLayout({
       >
         <LenisScroll />
         <div className="flex-1 flex flex-col bg-foreground/5">{children}</div>
+        <Analytics />
       </body>
     </html>
   );
