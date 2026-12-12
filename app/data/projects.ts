@@ -217,9 +217,9 @@ const allProjects: Project[] = [
     title: "Cioch",
     slug: "cioch",
     brief:
-      "A new website for an established Scottish outdoor clothing maker, covering made-to-measure and ready-to-wear orders.",
+      "A new website for an established Scottish outdoor clothing maker, replacing a site from the early 2000s and covering made-to-measure and ready-to-wear orders.",
     description:
-      "Cioch makes outdoor clothing in Scotland, both made to measure and ready to wear. Their site needed to explain both ways of ordering, and to cover the detail customers ask about, such as materials, sizing and aftercare.\n\nThe new site has product pages, separate Perfect Fit (made to measure) and Off The Peg ordering routes, a gallery, and guide pages on materials, sizes, aftercare and reproofing.",
+      "Cioch makes outdoor clothing in Scotland, both made to measure and ready to wear. Their website dated from the early 2000s. The new one needed to explain both ways of ordering, and to cover the detail customers ask about, such as materials, sizing and aftercare.\n\nThe new site has product pages, separate Perfect Fit (made to measure) and Off The Peg ordering routes, a gallery, and guide pages on materials, sizes, aftercare and reproofing.",
     highlights: [
       "Product catalogue and detailed product pages",
       "Separate Perfect Fit and Off The Peg ordering routes",

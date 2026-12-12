@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Footer from "../../components/Layout/Footer";
 import Form from "../../components/Layout/Form";
 import projects from "../../data/projects";
+import reviews from "../../data/reviews";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteUrl } from "../../lib/site";
@@ -64,6 +65,7 @@ export default async function ProjectPage({
     month: "long",
     year: "numeric",
   });
+  const review = reviews.find((r) => r.slug === project.slug);
   const paragraphs = project.description.split(/\n\s*\n/);
 
   return (
@@ -134,6 +136,25 @@ export default async function ProjectPage({
                 </div>
               )}
             </div>
+
+            {review && (
+              <figure className="mt-10 lg:w-2/3 border-l border-foreground/20 pl-6 flex flex-col gap-3">
+                {review.rating && (
+                  <span
+                    className="tracking-[0.15em] text-foreground/70"
+                    aria-label={`${review.rating} out of 5 stars`}
+                  >
+                    <span aria-hidden="true">{"★".repeat(review.rating)}</span>
+                  </span>
+                )}
+                <blockquote className="sm:text-lg leading-relaxed opacity-80 whitespace-pre-line">
+                  &ldquo;{review.quote}&rdquo;
+                </blockquote>
+                <figcaption className="text-sm opacity-60">
+                  {review.name}, Google review
+                </figcaption>
+              </figure>
+            )}
 
             <div className="mt-6 flex flex-row justify-between w-full text-lg ">
               <ul>
