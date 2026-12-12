@@ -1,6 +1,6 @@
 # Lewis Scrimgeour: Web Design & Development
 
-Portfolio site for Lewis Scrimgeour, a freelance web designer and developer on the Isle of Skye who builds online shops, booking sites and portfolios for artists, makers and independent businesses.
+Portfolio site for Lewis Scrimgeour, a freelance web designer and developer based on the Isle of Skye. I design and build online shops, booking sites and portfolios for artists, makers and independent businesses, working remotely with clients in the UK and worldwide.
 
 **Live:** https://lewisscrimgeour.com
 
@@ -100,6 +100,6 @@ The site is deployed on Vercel. Redirects (the old `lpscrim.com` domain and arch
 
 ## Contact
 
-hello@lewisscrimgeour.com · [LinkedIn](https://www.linkedin.com/in/lewis-scrimgeour-13389b243/) · [GitHub](https://github.com/lpscrim)
+hello@lewisscrimgeour.com · [LinkedIn](https://www.linkedin.com/in/lewisscrimgeour/) · [GitHub](https://github.com/lpscrim)
 
 © Lewis Scrimgeour. All rights reserved.

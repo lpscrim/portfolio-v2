@@ -44,7 +44,7 @@ const allProjects: Project[] = [
     vid: "/Vids/compressed/Ddt2.mp4",
     url: "https://daydreamteam.co.uk",
     date: "2026-11-25",
-    tech: ["Next.js 16", "TypeScript", "Cloudinary"],
+    tech: ["Next.js 16", "TypeScript", "Vercel Blob"],
     featured: 6,
   },
   {
@@ -82,11 +82,11 @@ const allProjects: Project[] = [
     slug: "duncaan-holidays",
     type: "holiday let booking website",
     brief:
-      "A booking site for holiday accommodation on the Isle of Skye: guests book and pay directly, and the owners run everything from their own admin area.",
+      "A booking site for holiday accommodation on the Isle of Skye, with Stripe booking built in and an admin area where the owners run everything themselves.",
     description:
-      "Dun Caan Holidays runs holiday accommodation on the Isle of Skye. The owners wanted guests to book direct rather than relying only on booking platforms, and to stop depending on a developer for every change to their site.\n\nThe site has a page for each property, grouped room listings and a booking flow that takes payment through Stripe. Bookings stay in sync with their Beds24 channel manager. Behind a secure login, the owners edit every section of the site, upload and reorder photos, set prices, and view or cancel bookings from a dashboard.",
+      "Dun Caan Holidays runs holiday accommodation on the Isle of Skye. The owners wanted guests to book direct rather than relying only on booking platforms, and to stop depending on a developer for every change to their site.\n\nThe site has a page for each property, grouped room listings and a booking system with Stripe payments, built in and ready to switch on. For now, at the owners' request, guests send booking requests through a form. Bookings stay in sync with their Beds24 channel manager. Behind a secure login, the owners edit every section of the site, upload and reorder photos, set prices, and view or cancel bookings from a dashboard.",
     highlights: [
-      "Direct bookings with Stripe payments",
+      "Stripe booking system, ready to switch on without code changes",
       "Beds24 sync, so bookings match the channel manager",
       "Admin area for content, photos, prices and site settings",
       "Booking dashboard with cancellations",
