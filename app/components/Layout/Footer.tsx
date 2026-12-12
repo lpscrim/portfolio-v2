@@ -45,7 +45,7 @@ export default function Footer() {
             </svg>
           </a>
           <a
-            href="https://www.linkedin.com/in/lewis-scrimgeour-13389b243/"
+            href="https://www.linkedin.com/in/lewisscrimgeour/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Lewis Scrimgeour on LinkedIn"

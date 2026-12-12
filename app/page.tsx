@@ -38,7 +38,7 @@ const jsonLd = {
   ],
   sameAs: [
     "https://github.com/lpscrim",
-    "https://www.linkedin.com/in/lewis-scrimgeour-13389b243/",
+    "https://www.linkedin.com/in/lewisscrimgeour/",
   ],
 };
 
