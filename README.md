@@ -11,7 +11,7 @@ Portfolio site for Lewis Scrimgeour, a freelance web designer and developer on t
 - **Case study pages** for each project: video preview, write-up, key features, role, tech and live link
 - **About me** section with a portrait and a call to action
 - **Google reviews**, fetched on the server from the Places API, cached for a day and shown in the site's own design
-- **Contact form** that slides out from under the page, with project type, timeline and website fields, sent to your inbox through Resend (honeypot spam protection)
+- **Contact form** that slides out from under the page, with project type, budget, timeline and website fields, sent to your inbox through Resend (honeypot spam protection)
 - **Smooth scrolling** with Lenis, plus GSAP ScrollTrigger animations
 - **SEO:** per-page metadata, canonical URLs, JSON-LD (`ProfessionalService` and `CreativeWork`), a generated sitemap and robots.txt, and Open Graph and Twitter images
 - **Accessibility:** reduced-motion support, keyboard-accessible navigation and form labels

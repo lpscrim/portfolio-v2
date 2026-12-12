@@ -8,6 +8,14 @@ export const projectTypes = [
   "Something else",
 ] as const;
 
+export const budgets = [
+  "Under £1,000",
+  "£1,000–£3,000",
+  "£3,000–£6,000",
+  "£6,000+",
+  "Not sure yet",
+] as const;
+
 export const timelines = [
   "As soon as possible",
   "Within 1–3 months",

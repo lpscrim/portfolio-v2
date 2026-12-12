@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-foreground pt-4">What I collect</h2>
           <p>
             If you use the contact form, I receive the name, company, email address, project
-            details, website link and message you enter. If you email me directly, I receive your email address and anything you include
+            details, budget, website link and message you enter. If you email me directly, I receive your email address and anything you include
             in the email.
           </p>
 
