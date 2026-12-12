@@ -40,3 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 deadcode-report.json
+
+# editor, tooling and build output
+/dist
+.sanity/
+.vscode/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md

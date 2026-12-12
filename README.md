@@ -1,18 +1,24 @@
 # Lewis Scrimgeour: portfolio
 
-My portfolio as a front-end developer and web designer, with project case studies and a photography gallery.
+My portfolio as a freelance front-end developer, with project case studies and a photography gallery.
 
-**Live:** https://lewisscrimgeour.com
+**Live:** [lewisscrimgeour.com](https://lewisscrimgeour.com) · Personal project, updated regularly
 
 ## Features
-- Parallax hero and layered imagery, GSAP/ScrollTrigger-style scroll animation, Anime.js and Lenis smooth scrolling
-- Project index with dynamic detail pages (`/projects/[slug]`) and demo videos
+- Parallax hero with layered imagery; scroll animation with GSAP and Anime.js; Lenis smooth scrolling
+- Project index with dynamic case-study pages (`/projects/[slug]`) and demo videos
 - Photography gallery (`/photo`)
-- Contact form handled by Netlify
-- Responsive, built with Tailwind CSS
+- Contact form handled by Netlify Forms
+- Responsive layout
 
 ## Tech stack
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Anime.js, Lenis, Netlify. Dead-code checks with Knip.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Anime.js, Lenis, Knip (dead-code checks), Netlify.
 
-## What I built
-Design and code are my own. The photography is my own.
+## My role
+Design, code and photography are all my own.
+
+## Running locally
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
