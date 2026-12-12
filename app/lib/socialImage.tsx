@@ -19,11 +19,11 @@ export function renderSocialImage() {
           lewisscrimgeour.com
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 96, fontWeight: 700, lineHeight: 1.05 }}>
-            Web Design &amp; Development
+          <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>
+            Websites for artists, makers &amp; independent businesses
           </div>
           <div style={{ display: "flex", fontSize: 36, marginTop: 32, color: "#EED2CC" }}>
-            Fast, modern websites built with Next.js &amp; React
+            Online shops · Booking sites · Portfolios
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 40, justifyContent: "space-between" }}>

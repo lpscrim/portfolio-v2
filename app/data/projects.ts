@@ -1,6 +1,8 @@
 export type Project = {
   title: string;
   slug: string;
+  /** What kind of site it is, used in page titles, e.g. "artist shop website". */
+  type: string;
   /** One or two sentences, used on cards and as the meta description. */
   brief: string;
   /** The client, the problem and what was built. Paragraphs split on blank lines. */
@@ -26,6 +28,7 @@ const allProjects: Project[] = [
   {
     title: "Daydreamteam",
     slug: "daydreamteam",
+    type: "photography portfolio",
     brief:
       "My own photography portfolio. New work goes live by uploading a folder of images, without touching code.",
     description:
@@ -47,6 +50,7 @@ const allProjects: Project[] = [
   {
     title: "NAS",
     slug: "nas",
+    type: "Shopify storefront",
     brief:
       "A Shopify storefront for a fashion label, with my own front end, customer accounts and a homepage the client runs from Shopify.",
     description:
@@ -76,6 +80,7 @@ const allProjects: Project[] = [
   {
     title: "Dun Caan Holidays",
     slug: "duncaan-holidays",
+    type: "holiday let booking website",
     brief:
       "A booking site for holiday accommodation on the Isle of Skye: guests book and pay directly, and the owners run everything from their own admin area.",
     description:
@@ -110,6 +115,7 @@ const allProjects: Project[] = [
   {
     title: "Anna Maia Art",
     slug: "anna-maia-art",
+    type: "artist shop website",
     brief:
       "A shop and portfolio for an artist, with payments paid straight into her own Stripe account and an admin area to run it all herself.",
     description:
@@ -141,6 +147,7 @@ const allProjects: Project[] = [
   {
     title: "John Sloan Pottery",
     slug: "john-sloan-pottery",
+    type: "pottery shop website",
     brief:
       "An online shop for a potter, with a custom mug builder and stock kept in sync with his Etsy shop.",
     description:
@@ -173,6 +180,7 @@ const allProjects: Project[] = [
   {
     title: "Hillside House",
     slug: "hillside-house",
+    type: "holiday home website",
     brief:
       "A website for a holiday home in Elgol on the Isle of Skye, with live Google reviews and booking through Airbnb.",
     description:
@@ -193,6 +201,7 @@ const allProjects: Project[] = [
   {
     title: "Shopify Kiosk QR",
     slug: "shopify-kiosk",
+    type: "Shopify kiosk with QR checkout",
     brief:
       "A kiosk mode for a university's Shopify shop: customers browse on an in-store screen, then scan a QR code to pay on their own phone.",
     description:
@@ -216,6 +225,7 @@ const allProjects: Project[] = [
   {
     title: "Cioch",
     slug: "cioch",
+    type: "outdoor clothing website",
     brief:
       "A new website for an established Scottish outdoor clothing maker, replacing a site from the early 2000s and covering made-to-measure and ready-to-wear orders.",
     description:
@@ -238,6 +248,7 @@ const allProjects: Project[] = [
   {
     title: "No Grout About It",
     slug: "no-grout-about-it",
+    type: "tiling business website",
     brief: "A website refresh for a tiling business.",
     description: "A website refresh for a tiling company, with content managed in Sanity CMS.",
     highlights: [],
@@ -252,6 +263,7 @@ const allProjects: Project[] = [
   {
     title: "Profile v.1",
     slug: "profile-v1",
+    type: "personal portfolio",
     brief: "My first personal portfolio, in plain HTML, CSS and JavaScript.",
     description: "A lightweight personal portfolio built with plain HTML, CSS and JavaScript.",
     highlights: [],
@@ -266,6 +278,7 @@ const allProjects: Project[] = [
   {
     title: "Lampman",
     slug: "lampman",
+    type: "antiques shop website",
     brief: "An online shop for an antique lighting business.",
     description: "An online shop for an antique lighting business, with Stripe payments.",
     highlights: [],

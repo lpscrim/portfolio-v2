@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "../../components/Layout/Footer";
 import Form from "../../components/Layout/Form";
+import VideoPreview from "../../components/UI/VideoPreview";
 import projects from "../../data/projects";
 import reviews from "../../data/reviews";
 import Link from "next/link";
@@ -15,7 +16,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projects.find((proj) => slug === proj.slug);
   if (!project) return {};
-  const pageTitle = `${project.title} | Lewis Scrimgeour`;
+  const typeLabel = project.type.charAt(0).toUpperCase() + project.type.slice(1);
+  const pageTitle = `${project.title}: ${project.type} | Lewis Scrimgeour`;
+  const ogImage = `${siteUrl}/og/${project.slug}.jpg`;
   return {
     title: pageTitle,
     description: project.brief,
@@ -26,7 +29,13 @@ export async function generateMetadata({
       title: pageTitle,
       description: project.brief,
       url: `${siteUrl}/projects/${project.slug}`,
-      images: [{ url: `${siteUrl}${project.img}` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${typeLabel} for ${project.title}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: project.brief,
+      images: [ogImage],
     },
   };
 }
@@ -88,15 +97,11 @@ export default async function ProjectPage({
             {/* Color/blur overlay */}
             <div className="absolute inset-0 w-full h-full bg-background/75 backdrop-blur" />
             {project.vid ? (
-              <video
+              <VideoPreview
                 src={project.vid}
                 poster={project.img}
-                aria-label={`${project.title} project preview`}
-                playsInline
-                autoPlay
-                loop
-                muted
-                className="w-full max-w-6xl px-4 lg:px-12 rounded-xs  mx-auto z-10 relative"
+                label={`${project.title} project preview`}
+                className="w-full rounded-xs"
               />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
@@ -108,9 +113,14 @@ export default async function ProjectPage({
             )}
           </div>
           <div className="w-full flex flex-col gap-y-4">
-            <h1 className="text-xl sm:text-xl font-bold">
-              {project.title}
-            </h1>
+            <div className="flex flex-col gap-1">
+              <h1 className="text-3xl sm:text-4xl font-bold">
+                {project.title}
+              </h1>
+              <p className="text-sm uppercase tracking-[0.2em] opacity-70">
+                {project.type}
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
               <div className="lg:col-span-7 flex flex-col gap-4 sm:text-lg opacity-80">
@@ -141,6 +151,7 @@ export default async function ProjectPage({
               <figure className="mt-10 lg:w-2/3 border-l border-foreground/20 pl-6 flex flex-col gap-3">
                 {review.rating && (
                   <span
+                    role="img"
                     className="tracking-[0.15em] text-foreground/70"
                     aria-label={`${review.rating} out of 5 stars`}
                   >
@@ -169,7 +180,7 @@ export default async function ProjectPage({
                   </Link>
                 </li>
                 {project.status && (
-                  <li className="opacity-50 text-sm uppercase tracking-[0.2em]">
+                  <li className="opacity-70 text-sm uppercase tracking-[0.2em]">
                     {project.status}
                   </li>
                 )}
@@ -195,13 +206,13 @@ export default async function ProjectPage({
                 </Link>
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="group flex flex-col items-end text-right opacity-40 transition-all duration-500 hover:opacity-100 "
+                  className="group flex flex-col items-end text-right opacity-70 transition-all duration-500 hover:opacity-100 "
                 >
                   next project
                 </Link>
                 <Link
                   href="/projects"
-                  className="opacity-40 transition-all duration-500 hover:opacity-100 "
+                  className="opacity-70 transition-all duration-500 hover:opacity-100 "
                 >
                   <p>all projects</p>
                 </Link>

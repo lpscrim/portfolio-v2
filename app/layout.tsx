@@ -6,9 +6,9 @@ import { siteUrl } from "./lib/site";
 
 
 
-const title = "Lewis Scrimgeour | Web Design & Development";
+const title = "Lewis Scrimgeour | Web Designer & Developer, Isle of Skye";
 const description =
-  "Freelance web designer and developer based on the Isle of Skye, building fast, modern websites with Next.js and React for clients across Scotland, the UK and beyond.";
+  "Freelance web designer on the Isle of Skye, building online shops, booking sites and portfolios for artists, makers and independent businesses across the UK.";
 
 export const metadata: Metadata = {
   title,
@@ -22,9 +22,10 @@ export const metadata: Metadata = {
     "web designer Isle of Skye",
     "web design Scotland",
     "web developer Scotland",
-    "Next.js",
-    "React",
-    "portfolio",
+    "website design for artists",
+    "online shop website",
+    "holiday let website",
+    "Shopify developer Scotland",
   ],
   authors: [{ name: "Lewis Scrimgeour", url: siteUrl }],
   creator: "Lewis Scrimgeour",

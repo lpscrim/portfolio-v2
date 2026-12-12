@@ -16,7 +16,7 @@ type DisplayReview = {
 function Stars({ rating }: { rating: number }) {
   const rounded = Math.round(rating);
   return (
-    <span className="tracking-[0.15em] text-foreground/70" aria-label={`${rating} out of 5 stars`}>
+    <span role="img" className="tracking-[0.15em] text-foreground/70" aria-label={`${rating} out of 5 stars`}>
       <span aria-hidden="true">
         {"★".repeat(rounded)}
         <span className="text-foreground/20">{"★".repeat(5 - rounded)}</span>
@@ -136,7 +136,7 @@ export default async function Reviews() {
             </a>
           )}
           {fromGoogle && (
-            <p className="text-xs text-foreground/50">Reviews from Google</p>
+            <p className="text-xs text-foreground/60">Reviews from Google</p>
           )}
         </div>
       </div>

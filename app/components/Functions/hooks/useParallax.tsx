@@ -9,30 +9,36 @@ export const useParallax = (containerId: string, speeds: number[], shouldReload:
       }
     };
 
-    const handleScroll = () => {
-      const container = document.getElementById(containerId);
-      if (!container) return;
+    const container = document.getElementById(containerId);
+    const layers = container
+      ? (Array.from(container.getElementsByClassName('parallax-layer')) as HTMLElement[])
+      : [];
 
-      const children = container.getElementsByClassName('parallax-layer');
-      for (let i = 0; i < children.length; i++) {
-        const yPos = -(window.pageYOffset * speeds[i]);
-        (children[i] as HTMLElement).style.transform = `translateY(${yPos}px)`;
+    const update = () => {
+      const y = window.scrollY;
+      for (let i = 0; i < layers.length; i++) {
+        layers[i].style.transform = `translateY(${-(y * speeds[i])}px)`;
       }
     };
 
-    // Call handleScroll immediately to set initial positions when loading from URL
-    handleScroll();
+    // Batch scroll events into one update per animation frame
+    let frame = 0;
+    const handleScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
 
-    // Also call after a short delay to ensure DOM is fully rendered
-    const timeoutId = requestAnimationFrame(() => {
-      handleScroll();
-    });
+    // Set initial positions immediately (e.g. when loading part-way down the page)
+    update();
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
-      cancelAnimationFrame(timeoutId);
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
     };

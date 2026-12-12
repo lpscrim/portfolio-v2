@@ -9,6 +9,13 @@ export default function Footer() {
           <p className="text-sm">
             &copy; {new Date().getFullYear()} Lewis Scrimgeour. All rights
             reserved.
+            {" · "}
+            <Link
+              href="/privacy"
+              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+            >
+              Privacy
+            </Link>
           </p>
         </div>
         {/* Social Links */}
