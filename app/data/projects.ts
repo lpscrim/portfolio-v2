@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     vid: "/Vids/compressed/Ddt2.mp4",
     url: "https://daydreamteam.co.uk",
     date: "2026-11-25",
-    tech: ["Next.js 16", "TypeScript", "Cloudinary"],
+    tech: ["Next.js 16", "TypeScript", "Vercel Blob"],
     featured: 5,
   },
   {
