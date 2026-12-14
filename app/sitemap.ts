@@ -30,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly' as const,
       priority: 0.2,
     },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date("2026-12-14"),
+      changeFrequency: 'yearly' as const,
+      priority: 0.2,
+    },
   ];
 
   // Dynamic project pages

@@ -16,6 +16,13 @@ export default function Footer() {
             >
               Privacy
             </Link>
+            {" · "}
+            <Link
+              href="/terms"
+              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+            >
+              Terms
+            </Link>
           </p>
         </div>
         {/* Social Links */}
@@ -45,7 +52,7 @@ export default function Footer() {
             </svg>
           </a>
           <a
-            href="https://www.linkedin.com/in/lewis-scrimgeour-13389b243/"
+            href="https://www.linkedin.com/in/lewisscrimgeour/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Lewis Scrimgeour on LinkedIn"

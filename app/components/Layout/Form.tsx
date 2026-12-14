@@ -113,6 +113,7 @@ export default function Form() {
           <h2 className="font-light text-xl sm:text-2xl pb-4">
             Let&apos;s Work Together
           </h2>
+
           <div id="contact-form" className="w-full px-12 md:px-32 lg:px-38">
             <div aria-live="polite">
               {status && (
