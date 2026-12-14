@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     url: "https://daydreamteam.co.uk",
     date: "2026-11-25",
     tech: ["Next.js 16", "TypeScript", "Cloudinary"],
-    featured: 6,
+    featured: 5,
   },
   {
     title: "NAS",
@@ -75,7 +75,6 @@ const allProjects: Project[] = [
       "Shopify Storefront API",
       "Shopify Customer Account API",
     ],
-    featured: 4,
   },
   {
     title: "Dun Caan Holidays",
@@ -175,7 +174,6 @@ const allProjects: Project[] = [
       "Resend",
       "Etsy API",
     ],
-    featured: 2,
   },
   {
     title: "Hillside House",
@@ -220,7 +218,7 @@ const allProjects: Project[] = [
     url: "https://merch.herts.ac.uk",
     date: "2025-10-05",
     tech: ["Shopify Liquid", "JavaScript", "Horizon theme"],
-    featured: 5,
+    featured: 4,
   },
   {
     title: "Cioch",
@@ -242,6 +240,7 @@ const allProjects: Project[] = [
     url: "https://cioch-direct.co.uk",
     date: "2025-05-13",
     tech: ["Next.js 16", "TypeScript", "Lenis"],
+    featured: 2,
   },
 
   // Archived: hidden from the site, kept for reference.

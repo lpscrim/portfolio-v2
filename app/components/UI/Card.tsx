@@ -161,11 +161,6 @@ export default function Card({
           {main && content.brief && (
             <p className="mx-auto max-w-2xl px-3 pt-2 pb-4 text-center text-sm sm:text-base text-foreground/70">
               {content.brief}
-              {content.status && (
-                <span className="block pt-1 text-xs uppercase tracking-[0.2em] text-foreground/60">
-                  {content.status}
-                </span>
-              )}
             </p>
           )}
         </div>
