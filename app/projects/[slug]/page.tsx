@@ -117,11 +117,11 @@ export default async function ProjectPage({
             )}
           </div>
           <div className="w-full flex flex-col gap-y-4">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-3xl sm:text-4xl font-bold">
+            <div className="flex flex-col gap-2">
+              <h1 className="text-2xl sm:text-3xl font-bold">
                 {project.title}
               </h1>
-              <p className="text-sm uppercase tracking-[0.2em] opacity-70">
+              <p className="text-xs uppercase tracking-[0.2em] opacity-70">
                 {project.type}
               </p>
             </div>
