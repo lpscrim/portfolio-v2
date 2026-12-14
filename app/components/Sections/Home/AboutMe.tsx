@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ContactLink from "../../UI/ContactLink";
 import Link from "next/link";
 import AnimateIn from "../../UI/AnimateIn";
 
@@ -59,8 +60,7 @@ export default function AboutMe() {
             .
           </p>
           <div className="pt-4">
-            <Link
-              href="/#contact"
+            <ContactLink
               className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
             >
               Start a project
@@ -68,7 +68,7 @@ export default function AboutMe() {
                 aria-hidden="true"
                 className="see-more-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
               />
-            </Link>
+            </ContactLink>
           </div>
         </AnimateIn>
       </div>

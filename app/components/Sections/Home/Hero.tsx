@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParallax } from "../../Functions/hooks/useParallax";
+import ContactLink from "../../UI/ContactLink";
 
 // One speed per .parallax-layer, in order: L1, L8, title, "web design" (L3), start a project, empty, L4.
 // Defined outside the component so re-renders don't restart the parallax effect.
@@ -61,12 +62,7 @@ export default function Hero() {
         </div>
         {/* Start a project: moves at the same speed as the "web design" layer, but sits above the foreground hill so it stays visible */}
         <div className="hidden sm:block parallax-layer pointer-events-none fixed top-0 left-0 w-full h-svh z-20">
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
+          <ContactLink
             className="see-more-link fade-in-2 pointer-events-auto absolute inline-block  right-6 bottom-[8svh] sm:right-12 lg:right-20 home-title brightness-180 text-background/90 text-sm sm:text-base lg:text-lg focus-visible:outline-none"
           >
             start a project
@@ -74,7 +70,7 @@ export default function Hero() {
               aria-hidden="true"
               className="see-more-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
             />
-          </a>
+          </ContactLink>
         </div>
         <div className="parallax-layer pointer-events-none fixed top-0 left-0 w-full h-svh flex items-center justify-center z-15"></div>
         <div className="parallax-layer pointer-events-none fixed z-15 w-full left-0 top-0 -mt-0.5">
