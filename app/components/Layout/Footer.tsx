@@ -11,6 +11,13 @@ export default function Footer() {
             reserved.
             {" · "}
             <Link
+              href="/holiday-let-websites"
+              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+            >
+              Holiday let websites
+            </Link>
+            {" · "}
+            <Link
               href="/privacy"
               className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
             >
