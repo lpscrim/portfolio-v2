@@ -4,6 +4,7 @@ import Form from "../../components/Layout/Form";
 import VideoPreview from "../../components/UI/VideoPreview";
 import projects from "../../data/projects";
 import reviews from "../../data/reviews";
+import ContactLink from "@/app/components/UI/ContactLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteUrl } from "../../lib/site";
@@ -194,8 +195,7 @@ export default async function ProjectPage({
                 ))}
               </ul>
               <div className="flex flex-col justify-end items-end gap-4 text-lg tracking-wider">
-                <Link
-                  href="#contact"
+                <ContactLink
                   className="see-more-link relative inline-block uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70"
                 >
                   Start a project
@@ -203,7 +203,7 @@ export default async function ProjectPage({
                     aria-hidden="true"
                     className="see-more-line absolute left-0 -bottom-0.5 h-px w-full origin-left bg-current"
                   />
-                </Link>
+                </ContactLink>
                 <Link
                   href={`/projects/${nextProject.slug}`}
                   className="group flex flex-col items-end text-right opacity-70 transition-all duration-500 hover:opacity-100 "
