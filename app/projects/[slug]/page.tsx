@@ -197,7 +197,7 @@ export default async function ProjectPage({
                   </Link>
                 </li>
                 {project.status && (
-                  <li className="opacity-70 text-sm uppercase tracking-[0.2em]">
+                  <li className="opacity-70 text-xs my-2 sm:text-sm uppercase tracking-[0.2em]">
                     {project.status}
                   </li>
                 )}
