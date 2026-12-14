@@ -98,15 +98,9 @@ h1, h2, h3, h4, h5, h6 {
 .fade-in {
   animation: fadeIn 3s linear forwards;
 }
-@keyframes fadeInOut {
-  0% { opacity: 0; }
-  25% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
+/* Fades in after the title, then stays */
 .fade-in-2 {
-  animation: fadeInOut 10s linear 4s both;
+  animation: fadeIn 2.5s linear 4s both;
 }
 
 @keyframes bounce-in-right {
