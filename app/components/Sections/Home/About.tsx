@@ -4,6 +4,7 @@ import { featuredProjects } from "../../../data/projects";
 import AnimateIn from "../../UI/AnimateIn";
 import AboutMe from "./AboutMe";
 import Reviews from "./Reviews";
+import Process from "./Process";
 const content = featuredProjects;
 
 export default function About() {
@@ -56,6 +57,7 @@ export default function About() {
         </div>
         <AboutMe />
         <Reviews />
+        <Process />
       </section>
     </div>
   );

@@ -44,7 +44,8 @@ export default function AboutMe() {
           <p className="text-base lg:text-lg leading-relaxed">
             Most of my clients want to run their site themselves, so I build in the tools for
             that: admin areas for products, stock, bookings and page content, and payments that go
-            straight to their own Stripe or Shopify account.
+            straight to their own Stripe or Shopify account. If you&apos;d rather not deal with it,
+            I can make the updates for you instead.
           </p>
           <p className="text-base lg:text-lg leading-relaxed">
             I&apos;m also a photographer. That shapes how I present visual work, with the images
