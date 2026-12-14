@@ -186,16 +186,18 @@ export default async function ProjectPage({
 
             <div className="mt-6 flex w-full items-start justify-between gap-4 text-base sm:text-lg">
               <ul className="min-w-0 flex-1">
-                <li className="hover:opacity-100 opacity-75 transition-all duration-500">
-                  <Link
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-crosshair"
-                  >
-                    {project.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-                  </Link>
-                </li>
+                {project.url && (
+                  <li className="hover:opacity-100 opacity-75 transition-all duration-500">
+                    <Link
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-crosshair"
+                    >
+                      {project.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                    </Link>
+                  </li>
+                )}
                 {project.status && (
                   <li className="opacity-70 text-xs my-2 sm:text-sm uppercase tracking-[0.2em]">
                     {project.status}

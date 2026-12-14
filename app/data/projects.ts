@@ -13,7 +13,8 @@ export type Project = {
   role: string;
   img: string;
   vid?: string;
-  url: string;
+  /** Live site. Leave out to hide the link, e.g. while a site is unfinished. */
+  url?: string;
   /** Shown next to the link when a project is not fully launched. */
   status?: string;
   date: string;
@@ -161,7 +162,8 @@ const allProjects: Project[] = [
     role: "Design and build",
     img: "/projects/jsp1.webp",
     vid: "/Vids/compressed/Jsp1.mp4",
-    url: "https://john-sloan-pottery.vercel.app/",
+    // Live link hidden until the client has added their product images
+    // url: "https://john-sloan-pottery.vercel.app/",
     status: "Built, launching soon",
     date: "2026-04-21",
     tech: [
