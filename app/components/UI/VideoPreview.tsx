@@ -40,7 +40,7 @@ export default function VideoPreview({
   };
 
   return (
-    <div className="relative z-10 w-full max-w-6xl mx-auto px-4 lg:px-12">
+    <div className="relative z-10 w-full max-w-6xl mx-auto px-2 lg:px-12">
       <video
         ref={videoRef}
         src={src}
