@@ -4,7 +4,7 @@ import { siteUrl } from "@/app/lib/site";
 
 const title = "Web Design & Development Projects | Lewis Scrimgeour";
 const description =
-  "Recent web design and development projects by Lewis Scrimgeour, a freelance developer based on the Isle of Skye: online shops for artists and makers, booking sites, Shopify storefronts and portfolios.";
+  "Web design projects by Lewis Scrimgeour, a freelance developer on the Isle of Skye: online shops, booking sites, Shopify stores and portfolios.";
 
 export const metadata: Metadata = {
   title,
@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     url: `${siteUrl}/projects`,
     locale: "en_GB",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/twitter-image"],
   },
 };
 

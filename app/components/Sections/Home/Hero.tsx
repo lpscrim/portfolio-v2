@@ -47,6 +47,7 @@ export default function Hero() {
               }}
             >
               lewis scrimgeour
+              <span className="sr-only">: web designer and developer, Isle of Skye</span>
             </a>
           </h1>
         </div>

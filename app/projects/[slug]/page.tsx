@@ -9,6 +9,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteUrl } from "../../lib/site";
 
+/** Case studies that link to the holiday let landing page */
+const holidayLetSlugs = ["duncaan-holidays", "hillside-house"];
+
 export async function generateMetadata({
   params,
 }: {
@@ -130,6 +133,18 @@ export default async function ProjectPage({
                     {para}
                   </p>
                 ))}
+                {holidayLetSlugs.includes(project.slug) && (
+                  <p>
+                    Run a holiday let?{" "}
+                    <Link
+                      href="/holiday-let-websites"
+                      className="underline underline-offset-4 hover:opacity-100 transition-opacity duration-500"
+                    >
+                      See how I build holiday let websites
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
 
               {project.highlights.length > 0 && (
