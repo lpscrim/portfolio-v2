@@ -16,6 +16,13 @@ export default function Footer() {
             >
               Privacy
             </Link>
+            {" · "}
+            <Link
+              href="/terms"
+              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+            >
+              Terms
+            </Link>
           </p>
         </div>
         {/* Social Links */}
