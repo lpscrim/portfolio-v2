@@ -5,6 +5,7 @@ import VideoPreview from "../../components/UI/VideoPreview";
 import projects from "../../data/projects";
 import reviews from "../../data/reviews";
 import ContactLink from "@/app/components/UI/ContactLink";
+import ExpandableTechList from "@/app/components/UI/ExpandableTechList";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteUrl } from "../../lib/site";
@@ -183,8 +184,8 @@ export default async function ProjectPage({
               </figure>
             )}
 
-            <div className="mt-6 flex flex-row justify-between w-full text-lg ">
-              <ul>
+            <div className="mt-6 flex w-full items-start justify-between gap-4 text-base sm:text-lg">
+              <ul className="min-w-0 flex-1">
                 <li className="hover:opacity-100 opacity-75 transition-all duration-500">
                   <Link
                     href={project.url}
@@ -203,13 +204,9 @@ export default async function ProjectPage({
                 <li className="opacity-75">{formattedDate}</li>
                 <li className="opacity-75">{project.role}</li>
                 <li className="opacity-25 border w-1/2 my-2"></li>
-                {project.tech.map((tech) => (
-                  <li key={tech} className="lowercase opacity-75">
-                    {tech}
-                  </li>
-                ))}
+                <ExpandableTechList tech={project.tech} />
               </ul>
-              <div className="flex flex-col justify-end items-end gap-4 text-lg tracking-wider">
+              <div className="flex w-[46%] min-w-[170px] max-w-[240px] flex-col items-end justify-start gap-4 self-start pl-2 pr-1 tracking-wider sm:w-[220px] sm:min-w-[220px] sm:max-w-[220px]">
                 <ContactLink
                   className="see-more-link relative inline-block uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70"
                 >
@@ -221,13 +218,13 @@ export default async function ProjectPage({
                 </ContactLink>
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="group flex flex-col items-end text-right opacity-70 transition-all duration-500 hover:opacity-100 "
+                  className="group flex flex-col items-end text-right text-base opacity-70 transition-all duration-500 hover:opacity-100 sm:text-lg"
                 >
                   next project
                 </Link>
                 <Link
                   href="/projects"
-                  className="opacity-70 transition-all duration-500 hover:opacity-100 "
+                  className="text-base opacity-70 transition-all duration-500 hover:opacity-100 sm:text-lg"
                 >
                   <p>all projects</p>
                 </Link>
