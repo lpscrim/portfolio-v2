@@ -90,10 +90,10 @@ export default async function ProjectPage({
       />
       <section
         id="projectPage"
-        className="w-full max-w-8xl text-foreground mx-auto pt-16 pb-2 min-h-svh px-4 sm:px-8"
+        className="w-full max-w-8xl text-foreground mx-auto pt-16 pb-2 min-h-svh px-2 sm:px-8"
       >
         <div className=" flex mb-16 flex-col gap-y-6">
-          <div className="relative w-full py-6 sm:py-12 rounded-xs overflow-hidden">
+          <div className="relative w-full py-4 sm:py-12 rounded-xs overflow-hidden">
             {/* Background image */}
             <div
               className="absolute inset-0 w-full h-full bg-cover bg-center opacity-70"
@@ -117,7 +117,7 @@ export default async function ProjectPage({
               />
             )}
           </div>
-          <div className="w-full flex flex-col gap-y-4">
+          <div className="w-full flex px-2 flex-col gap-y-4">
             <div className="flex flex-col gap-2">
               <h1 className="text-2xl sm:text-3xl font-bold">
                 {project.title}
