@@ -3,6 +3,12 @@ import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import { useInView } from "./useInView";
 
+// play() rejects with AbortError when pause() interrupts it (e.g. fast scroll or hover); that's expected.
+const logPlayError = (e: unknown) => {
+  if (e instanceof DOMException && e.name === "AbortError") return;
+  console.error("Video play failed:", e);
+};
+
 export default function Card({
   content,
   main,
@@ -35,9 +41,7 @@ export default function Card({
         setIsActive(active);
 
         if (active && video.paused) {
-          video.play().catch((e) => {
-            console.error("Video play failed:", e);
-          });
+          video.play().catch(logPlayError);
         } else if (!active && !video.paused) {
           video.pause();
           video.currentTime = 0;
@@ -70,9 +74,7 @@ export default function Card({
 
     const handleMouseEnter = () => {
       if (video.paused) {
-        video.play().catch((e) => {
-          console.error("Video play failed:", e);
-        });
+        video.play().catch(logPlayError);
       }
     };
 

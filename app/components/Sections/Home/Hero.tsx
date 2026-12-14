@@ -60,10 +60,14 @@ export default function Hero() {
           </h2>
         </div>
         {/* Start a project: moves at the same speed as the "web design" layer, but sits above the foreground hill so it stays visible */}
-        <div className="parallax-layer pointer-events-none fixed top-0 left-0 w-full h-svh z-20">
+        <div className="hidden sm:block parallax-layer pointer-events-none fixed top-0 left-0 w-full h-svh z-20">
           <a
             href="#contact"
-            className="see-more-link fade-in-2 pointer-events-auto absolute inline-block bottom-[14svh] right-6 sm:bottom-[12svh] sm:right-12 lg:right-20 home-title brightness-180 text-background/90 text-sm sm:text-base lg:text-lg focus-visible:outline-none"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="see-more-link fade-in-2 pointer-events-auto absolute inline-block  right-6 bottom-[8svh] sm:right-12 lg:right-20 home-title brightness-180 text-background/90 text-sm sm:text-base lg:text-lg focus-visible:outline-none"
           >
             start a project
             <span
