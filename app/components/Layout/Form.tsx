@@ -104,7 +104,7 @@ export default function Form() {
   return (
     <>
       <div ref={triggerRef} id="trigger"></div>
-      <div className="flex min-h-[90lvh] w-vw items-center justify-center overflow-hidden bg-foreground pt-24 pb-6 sm:pt-44 sm:pb-24 z-65">
+      <div className="flex min-h-[90lvh] w-vw items-center justify-center overflow-hidden bg-foreground pt-32 pb-6 sm:pt-44 sm:pb-24 z-65">
         <section
           id="contact"
           ref={formRef}
