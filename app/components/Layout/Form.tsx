@@ -104,13 +104,13 @@ export default function Form() {
   return (
     <>
       <div ref={triggerRef} id="trigger"></div>
-      <div className="flex min-h-[90lvh] w-vw items-center justify-center overflow-hidden bg-foreground py-24 pb-8 sm:pt-32 sm:pb-24 z-65">
+      <div className="flex min-h-[90lvh] w-vw items-center justify-center overflow-hidden bg-foreground pt-24 pb-6 sm:pt-44 sm:pb-24 z-65">
         <section
           id="contact"
           ref={formRef}
           className="form-container flex w-full flex-col items-center justify-center bg-foreground pb-6 text-white/90"
         >
-          <h2 className="font-light text-xl sm:text-2xl pb-4">
+          <h2 className="font-light text-xl sm:text-2xl pb-2 sm:pb-4">
             Let&apos;s Work Together
           </h2>
 
