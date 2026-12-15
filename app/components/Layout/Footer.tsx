@@ -3,10 +3,10 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="w-full bg-foreground text-background pt-4 pb-4  max-w-8xl text-center z-50 max-w-8xl mx-auto px-2 sm:px-8 ">
-      <div className="w-full mx-auto  flex flex-col md:flex-row-reverse justify-between items-center">
+      <div className="w-full mx-auto flex flex-col md:flex-row-reverse justify-between items-center">
         {/*Copyright*/}
         <div>
-          <p className="text-sm">
+          <p className="text-xs sm:text-sm">
             &copy; {new Date().getFullYear()} Lewis Scrimgeour. All rights
             reserved.
             {" · "}
