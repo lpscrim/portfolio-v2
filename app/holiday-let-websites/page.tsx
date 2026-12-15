@@ -9,9 +9,9 @@ import AnimateIn from "../components/UI/AnimateIn";
 import projects from "../data/projects";
 import { siteUrl } from "../lib/site";
 
-const title = "Holiday Let Websites, Isle of Skye & Highlands | Lewis Scrimgeour";
+const title = "Holiday Let & Direct Booking Websites | Lewis Scrimgeour";
 const description =
-  "Websites for holiday lets and self-catering on the Isle of Skye and across the Highlands: show your place properly and take bookings direct, synced with your channel manager.";
+  "Websites for holiday lets and vacation rentals anywhere: show your place properly and take direct bookings, synced with your channel manager.";
 
 export const metadata: Metadata = {
   title,
@@ -33,7 +33,7 @@ const jsonLd = {
   name: "Holiday let website design",
   serviceType: "Website design and development for holiday lets",
   provider: { "@id": `${siteUrl}/#business` },
-  areaServed: ["Isle of Skye", "Scottish Highlands", "Scotland", "United Kingdom"],
+  areaServed: "Worldwide",
   url: `${siteUrl}/holiday-let-websites`,
 };
 
@@ -104,9 +104,11 @@ export default function HolidayLetWebsites() {
               A website for your holiday let, so guests can book with you directly
             </h1>
             <p className="text-lg lg:text-xl leading-relaxed text-foreground/80">
-              I design and build websites for holiday lets and self-catering on the Isle of Skye
-              and across the Highlands. Your property shown properly, your reviews in one place,
-              and bookings that come to you rather than only through Airbnb or Booking.com.
+              I design and build websites for holiday lets, self-catering and vacation rentals,
+              wherever your property is. I&apos;m based on the Isle of Skye and work with owners
+              across the UK and worldwide, all remotely. Your property shown properly, your reviews
+              in one place, and bookings that come to you rather than only through Airbnb,
+              Booking.com or Vrbo.
             </p>
             <div className="pt-2">
               <ContactLink
@@ -204,7 +206,7 @@ export default function HolidayLetWebsites() {
               id="work-title"
               className="text-xs sm:text-sm uppercase tracking-[0.2em] text-foreground/60 sm:text-center"
             >
-              Holiday let sites on Skye
+              Recent holiday let sites
             </h2>
             <div className="mt-12 flex flex-col gap-16 lg:gap-32">
               {examples.map((p) => (
