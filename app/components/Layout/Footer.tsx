@@ -6,31 +6,36 @@ export default function Footer() {
       <div className="w-full mx-auto flex flex-col md:flex-row-reverse justify-between items-center">
         {/*Copyright*/}
         <div>
-          <p className="text-xs sm:text-sm">
-            &copy; {new Date().getFullYear()} Lewis Scrimgeour. All rights
-            reserved.
-            {" · "}
-            <Link
-              href="/holiday-let-websites"
-              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
-            >
-              Holiday let websites
-            </Link>
-            {" · "}
-            <Link
-              href="/privacy"
-              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
-            >
-              Privacy
-            </Link>
-            {" · "}
-            <Link
-              href="/terms"
-              className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
-            >
-              Terms
-            </Link>
-          </p>
+          <div className="text-xs sm:text-sm flex-col sm:flex-row flex">
+            <p>
+              &copy; {new Date().getFullYear()} Lewis Scrimgeour. All rights
+              reserved.
+            </p>
+            <p>
+              {" · "}
+              <Link
+                href="/holiday-let-websites"
+                className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+              >
+                Holiday let websites
+              </Link>
+              {" · "}
+              <Link
+                href="/privacy"
+                className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+              >
+                Privacy
+              </Link>
+              {" · "}
+              <Link
+                href="/terms"
+                className="text-background/80 hover:text-background underline-offset-4 hover:underline transition-colors duration-500"
+              >
+                Terms
+              </Link>
+              {" · "}
+            </p>
+          </div>
         </div>
         {/* Social Links */}
         <div className="flex justify-center gap-6 mt-8 md:mt-0">
@@ -55,7 +60,14 @@ export default function Footer() {
             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" />
               <path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h4.05l1.83-2h4.24l1.83 2H20v12z" />
-              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
             </svg>
           </a>
           <a
