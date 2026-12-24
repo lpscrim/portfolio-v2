@@ -11,13 +11,13 @@ export default function ExpandableTechList({ tech }: { tech: string[] }) {
       <button
         type="button"
         onClick={() => setExpanded((current) => !current)}
-        className="mb-2 flex w-full items-center justify-between gap-3 text-left"
+        className="mb-2 flex w-full items-center justify-start gap-3 text-left"
         aria-expanded={expanded}
         aria-controls="project-tech-list"
       >
         <span className="text-xs uppercase tracking-[0.2em] opacity-70">tech</span>
-        {tech.length > 4 && (
-          <span className="relative flex h-2.5 w-2.5 items-center justify-center opacity-70 sm:h-3 sm:w-3" aria-hidden="true">
+        {tech.length && (
+          <span className="relative flex h-2.5 w-2.5 items-center justify-center opacity-70 ml-8" aria-hidden="true">
             <span
               className={`absolute h-[1px] w-full rounded-full bg-current transition-transform duration-500 ${
                 expanded ? "rotate-45" : "rotate-0"

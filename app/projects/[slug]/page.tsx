@@ -122,13 +122,14 @@ export default async function ProjectPage({
               <h1 className="text-2xl sm:text-3xl font-bold">
                 {project.title}
               </h1>
-              <p className="text-xs uppercase tracking-[0.2em] opacity-70">
-                {project.type}
-              </p>
+              
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
               <div className="lg:col-span-7 flex flex-col gap-4 sm:text-lg opacity-80">
+                <p className="text-xs lg:text-sm uppercase tracking-[0.1em] opacity-60">
+                {project.type}
+              </p>
                 {paragraphs.map((para, i) => (
                   <p key={i} className="hyphens-auto">
                     {para}
@@ -150,12 +151,12 @@ export default async function ProjectPage({
 
               {project.highlights.length > 0 && (
                 <div className="lg:col-span-5">
-                  <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] opacity-60 mb-4">
+                  <h2 className="text-xs lg:text-sm uppercase tracking-[0.1em]! opacity-60 mb-4">
                     Key features
                   </h2>
-                  <ul className="flex flex-col gap-2 sm:text-lg opacity-80">
+                  <ul className="                                    flex flex-col gap-2 sm:text-lg opacity-80">
                     {project.highlights.map((item) => (
-                      <li key={item} className="border-b border-foreground/10 pb-2">
+                                        <li key={item} className="border-b border-foreground/10 pb-2">
                         {item}
                       </li>
                     ))}
@@ -178,7 +179,7 @@ export default async function ProjectPage({
                 <blockquote className="sm:text-lg leading-relaxed opacity-80 whitespace-pre-line">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
-                <figcaption className="text-sm opacity-60">
+                <figcaption className="text-xs lg:text-sm uppercase tracking-[0.2em] opacity-60">
                   {review.name}, Google review
                 </figcaption>
               </figure>
@@ -186,6 +187,11 @@ export default async function ProjectPage({
 
             <div className="mt-6 flex w-full items-start justify-between gap-4 text-base sm:text-lg">
               <ul className="min-w-0 flex-1">
+                {project.status && (
+                  <li className="opacity-70 text-xs my-2 sm:text-sm uppercase tracking-[0.2em]">
+                    {project.status}
+                  </li>
+                )}
                 {project.url && (
                   <li className="hover:opacity-100 opacity-75 transition-all duration-500">
                     <Link
@@ -198,11 +204,7 @@ export default async function ProjectPage({
                     </Link>
                   </li>
                 )}
-                {project.status && (
-                  <li className="opacity-70 text-xs my-2 sm:text-sm uppercase tracking-[0.2em]">
-                    {project.status}
-                  </li>
-                )}
+                
                 <li className="opacity-75">{formattedDate}</li>
                 <li className="opacity-75">{project.role}</li>
                 <li className="opacity-25 border w-1/2 my-2"></li>
@@ -210,7 +212,7 @@ export default async function ProjectPage({
               </ul>
               <div className="flex w-[46%] min-w-[170px] max-w-[240px] flex-col items-end justify-start gap-4 self-start pl-2 pr-1 tracking-wider sm:w-[220px] sm:min-w-[220px] sm:max-w-[220px]">
                 <ContactLink
-                  className="see-more-link relative inline-block uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70"
+                  className="see-more-link relative inline-block uppercase tracking-[0.2em] text-xs lg:text-sm transition-opacity hover:opacity-70"
                 >
                   Start a project
                   <span
