@@ -166,7 +166,7 @@ export default async function ProjectPage({
             </div>
 
             {review && (
-              <figure className="mt-10 lg:w-2/3 border-l border-foreground/20 pl-6 flex flex-col gap-3">
+              <figure className="my-10 lg:w-3/5 border-l border-foreground/20 pl-4 flex flex-col gap-3">
                 {review.rating && (
                   <span
                     role="img"
@@ -176,7 +176,7 @@ export default async function ProjectPage({
                     <span aria-hidden="true">{"★".repeat(review.rating)}</span>
                   </span>
                 )}
-                <blockquote className="sm:text-lg leading-relaxed opacity-80 whitespace-pre-line">
+                <blockquote className="sm:text-lg italic leading-relaxed opacity-80 whitespace-pre-line">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
                 <figcaption className="text-xs lg:text-sm uppercase tracking-[0.2em] opacity-60">
