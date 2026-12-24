@@ -1,4 +1,4 @@
-import { budgets, projectTypes, timelines } from "../../data/contactOptions";
+import { projectTypes, timelines } from "../../data/contactOptions";
 
 /**
  * Contact form handler. Emails each enquiry to you through Resend.
@@ -36,7 +36,6 @@ export async function POST(request: Request) {
     company: clean(body.company),
     email: clean(body.email),
     projectType: clean(body.projectType),
-    budget: clean(body.budget),
     timeline: clean(body.timeline),
     website: clean(body.website),
     message: clean(body.message),
@@ -47,7 +46,6 @@ export async function POST(request: Request) {
     company: { value: data.company, max: 120 },
     email: { value: data.email, max: 200, required: true },
     projectType: { value: data.projectType, max: 60 },
-    budget: { value: data.budget, max: 60 },
     timeline: { value: data.timeline, max: 60 },
     website: { value: data.website, max: 300 },
     message: { value: data.message, max: 5000, required: true },
@@ -66,9 +64,6 @@ export async function POST(request: Request) {
   }
   if (data.projectType && !(projectTypes as readonly string[]).includes(data.projectType)) {
     return Response.json({ error: "Please choose a project type from the list." }, { status: 400 });
-  }
-  if (data.budget && !(budgets as readonly string[]).includes(data.budget)) {
-    return Response.json({ error: "Please choose a budget from the list." }, { status: 400 });
   }
   if (data.timeline && !(timelines as readonly string[]).includes(data.timeline)) {
     return Response.json({ error: "Please choose a timeline from the list." }, { status: 400 });
@@ -91,7 +86,6 @@ export async function POST(request: Request) {
     `Email: ${data.email}`,
     `Company: ${data.company || "-"}`,
     `Project type: ${data.projectType || "-"}`,
-    `Budget: ${data.budget || "-"}`,
     `Timeline: ${data.timeline || "-"}`,
     `Current website: ${data.website || "-"}`,
     "",
