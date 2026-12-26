@@ -82,7 +82,7 @@ const allProjects: Project[] = [
     slug: "duncaan-holidays",
     type: "holiday let booking website",
     brief:
-      "A booking site for holiday accommodation on the Isle of Skye, with Stripe booking built in and an admin area where the owners run everything themselves.",
+      "A booking site for holiday accommodation on the Isle of Skye, with direct booking built in and an admin area where the owners can run everything themselves.",
     description:
       "Dun Caan Holidays runs holiday accommodation on the Isle of Skye. The owners wanted guests to book direct rather than relying only on booking platforms, and to stop depending on a developer for every change to their site.\n\nThe site has a page for each property, grouped room listings and a booking system with Stripe payments, built in and ready to switch on. For now, at the owners' request, guests send booking requests through a form. Bookings stay in sync with their Beds24 channel manager. Behind a secure login, the owners edit every section of the site, upload and reorder photos, set prices, and view or cancel bookings from a dashboard.",
     highlights: [
@@ -227,7 +227,7 @@ const allProjects: Project[] = [
     slug: "cioch",
     type: "outdoor clothing website",
     brief:
-      "A new website for an established Scottish outdoor clothing maker, replacing a site from the early 2000s and covering made-to-measure and ready-to-wear orders.",
+      "A new website for an established Scottish outdoor clothing brand, replacing their site from the early 2000s.",
     description:
       "Cioch makes outdoor clothing in Scotland, both made to measure and ready to wear. Their website dated from the early 2000s. The new one needed to explain both ways of ordering, and to cover the detail customers ask about, such as materials, sizing and aftercare.\n\nThe new site has product pages, separate Perfect Fit (made to measure) and Off The Peg ordering routes, a gallery, and guide pages on materials, sizes, aftercare and reproofing.",
     highlights: [

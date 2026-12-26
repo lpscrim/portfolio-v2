@@ -7,12 +7,8 @@ const steps = [
     text: "Tell me about your business and what you need. We talk it through, then I send you a quote and a timeline.",
   },
   {
-    title: "Design",
-    text: "I design the site around your work and your customers. You see it and give feedback before anything is built.",
-  },
-  {
-    title: "Build",
-    text: "I build the site to suit how you want to work. If you'd like to run it yourself, I add tools for products, bookings, payments and page content.",
+    title: "Design & build",
+    text: "I design and build your site around your work and your customers, and you give feedback as it takes shape. If you'd like to run it yourself, I add tools for products, bookings, payments and page content.",
   },
   {
     title: "Launch",
@@ -41,7 +37,7 @@ export default function Process() {
           </h2>
         </AnimateIn>
 
-        <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {steps.map((step, i) => (
             <li key={step.title}>
               <AnimateIn delay={0.08 * i} className="flex flex-col gap-3">
