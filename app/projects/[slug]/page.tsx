@@ -117,7 +117,7 @@ export default async function ProjectPage({
               />
             )}
           </div>
-          <div className="w-full flex px-2 flex-col gap-y-4">
+          <div className="w-full flex px-0 flex-col gap-y-4">
             <div className="flex flex-col gap-2">
               <h1 className="text-2xl sm:text-3xl font-bold">
                 {project.title}
@@ -126,7 +126,7 @@ export default async function ProjectPage({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-              <div className="lg:col-span-7 flex flex-col gap-4 sm:text-lg opacity-80">
+              <div className="px-2 lg:col-span-7 flex flex-col gap-4 sm:text-lg opacity-80 text-justify hyphens-auto">
                 <p className="text-xs lg:text-sm uppercase tracking-[0.1em] opacity-60">
                 {project.type}
               </p>
@@ -166,26 +166,28 @@ export default async function ProjectPage({
             </div>
 
             {review && (
-              <figure className="my-10 lg:w-3/5 border-l border-foreground/20 pl-4 flex flex-col gap-3">
-                {review.rating && (
-                  <span
-                    role="img"
-                    className="tracking-[0.15em] text-foreground/70"
-                    aria-label={`${review.rating} out of 5 stars`}
-                  >
-                    <span aria-hidden="true">{"★".repeat(review.rating)}</span>
-                  </span>
-                )}
-                <blockquote className="sm:text-lg italic leading-relaxed opacity-80 whitespace-pre-line">
-                  &ldquo;{review.quote}&rdquo;
-                </blockquote>
-                <figcaption className="text-xs lg:text-sm uppercase tracking-[0.2em] opacity-60">
-                  {review.name}, Google review
-                </figcaption>
-              </figure>
+              <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-16">
+                <figure className="px-2 text-justify my-10 lg:col-span-7 flex flex-col gap-3">
+                  {review.rating && (
+                    <span
+                      role="img"
+                      className="tracking-[0.15em] text-foreground/60"
+                      aria-label={`${review.rating} out of 5 stars`}
+                    >
+                      <span aria-hidden="true">{"★".repeat(review.rating)}</span>
+                    </span>
+                  )}
+                  <blockquote className="sm:text-lg italic leading-snug opacity-80 whitespace-pre-line">
+                    &ldquo;{review.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 text-xs lg:text-sm uppercase tracking-[0.2em] opacity-60">
+                    {review.name}, Google review
+                  </figcaption>
+                </figure>
+              </div>
             )}
 
-            <div className="mt-6 flex w-full items-start justify-between gap-4 text-base sm:text-lg">
+            <div className="mt-6 px-2 flex w-full items-start justify-between gap-4 text-base sm:text-lg">
               <ul className="min-w-0 flex-1">
                 {project.status && (
                   <li className="opacity-70 text-xs my-2 sm:text-sm uppercase tracking-[0.2em]">

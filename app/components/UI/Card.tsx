@@ -145,15 +145,15 @@ export default function Card({
           )}
         </div>
         <div
-          className={`px-4 py-1 sm:px-6`}
+          className={`px-4 py-1 sm:px-4 lg:px-8 xl:px-16`}
           style={{ position: "relative", zIndex: 10 }}
         >
-          <div className="text-base -mt-2 lg:-mt-6 w-full justify-center flex">
+          <div className="text-base -mt-2 lg:-mt-9 w-full justify-center flex">
             <div className={`md:text-xl inline-block ` + (main ? "transition-colors duration-600 group-hover:bg-background/60" : "")} >
               <h2
                 className={
-                  ` px-3 text-sm sm:text-base font-medium` +
-                  (main ? " text-foreground font-semibold" : " text-background")
+                  ` text-sm sm:text-base font-medium` +
+                  (main ? " px-3 text-foreground font-semibold" : " px-0 text-background ")
                 }
               >
                 {content.title}

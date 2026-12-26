@@ -15,8 +15,8 @@ export default function ExpandableTechList({ tech }: { tech: string[] }) {
         aria-expanded={expanded}
         aria-controls="project-tech-list"
       >
-        <span className="text-xs uppercase tracking-[0.2em] opacity-70">tech</span>
-        {tech.length && (
+        <span className="text-xs lg:text-sm uppercase tracking-[0.2em] opacity-70">tech</span>
+        {tech.length > 0 && (
           <span className="relative flex h-2.5 w-2.5 items-center justify-center opacity-70 ml-8" aria-hidden="true">
             <span
               className={`absolute h-[1px] w-full rounded-full bg-current transition-transform duration-500 ${

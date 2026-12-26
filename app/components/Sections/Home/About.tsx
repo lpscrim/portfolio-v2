@@ -18,7 +18,7 @@ export default function About() {
         <div className="w-full pt-[9.25rem] sm:pt-[11.25rem] pb-24 sm:pb-32 px-2 sm:px-10">
           <AnimateIn className="max-w-6xl mx-auto text-foreground/80 text-2xl bg-background/0 py-6 text-left sm:text-center">
             <p
-              className="mx-auto max-w-4xl text-lg lg:text-xl xl:leading-10 sm:text-center text-left"
+              className="mx-auto max-w-4xl text-base lg:text-lg xl:leading-10 sm:text-center text-left"
             >
               I design and build websites for artists, makers and independent businesses: online shops, booking sites and portfolios that you can run yourself.
             </p>
@@ -42,7 +42,7 @@ export default function About() {
               <div className="mt-16 flex justify-center">
                 <Link
                   href="/projects"
-                  className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
+                  className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
                 >
                   All projects
                   <span className="sr-only"> by Lewis Scrimgeour</span>

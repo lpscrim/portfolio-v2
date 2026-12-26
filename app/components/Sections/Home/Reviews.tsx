@@ -81,7 +81,7 @@ export default async function Reviews() {
               <AnimateIn delay={0.1 * (i % 2)}>
                 <figure className="flex flex-col gap-4">
                   {review.rating !== undefined && <Stars rating={review.rating} />}
-                  <blockquote className="text-lg lg:text-xl leading-relaxed text-foreground/80 whitespace-pre-line">
+                  <blockquote className="text-sm lg:text-base leading-relaxed text-foreground/80 whitespace-pre-line">
                     &ldquo;{review.quote}&rdquo;
                   </blockquote>
                   <figcaption className="text-sm text-foreground/60">

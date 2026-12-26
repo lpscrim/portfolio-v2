@@ -44,8 +44,8 @@ export default function Process() {
                 <span aria-hidden="true" className="text-sm text-foreground/50">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-lg text-foreground">{step.title}</h3>
-                <p className="text-base leading-relaxed text-foreground/80">{step.text}</p>
+                <h3 className="text-sm lg:text-base text-foreground">{step.title}</h3>
+                <p className="text-sm lg:text-base leading-relaxed text-foreground/80">{step.text}</p>
               </AnimateIn>
             </li>
           ))}
@@ -53,7 +53,7 @@ export default function Process() {
 
         <div className="mt-16 flex justify-center">
           <ContactLink
-            className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
+            className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
           >
             Start a project
             <span

@@ -100,10 +100,10 @@ export default function HolidayLetWebsites() {
             <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-foreground/60">
               Holiday let websites
             </p>
-            <h1 className="text-3xl sm:text-5xl leading-tight text-foreground">
+            <h1 className="text-2xl sm:text-4xl leading-tight text-foreground">
               A website for your holiday let, so guests can book with you directly
             </h1>
-            <p className="text-lg lg:text-xl leading-relaxed text-foreground/80">
+            <p className="text-base lg:text-lg leading-relaxed text-foreground/80">
               I design and build websites for holiday lets, self-catering and vacation rentals,
               wherever your property is. I&apos;m based on the Isle of Skye and work with owners
               across the UK and worldwide, all remotely. Your property shown properly, your reviews
@@ -112,7 +112,7 @@ export default function HolidayLetWebsites() {
             </p>
             <div className="pt-2">
               <ContactLink
-                className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs sm:text-sm transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
+                className="see-more-link relative inline-block text-foreground uppercase tracking-[0.2em] text-xs transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:opacity-70"
               >
                 Start a project
                 <span
@@ -135,8 +135,8 @@ export default function HolidayLetWebsites() {
               {reasons.map((r, i) => (
                 <li key={r.title}>
                   <AnimateIn delay={0.08 * (i % 2)} className="flex flex-col gap-3">
-                    <h3 className="text-xl text-foreground">{r.title}</h3>
-                    <p className="text-base lg:text-lg leading-relaxed text-foreground/80">{r.text}</p>
+                    <h3 className="text-lg text-foreground">{r.title}</h3>
+                    <p className="text-sm lg:text-base leading-relaxed text-foreground/80">{r.text}</p>
                   </AnimateIn>
                 </li>
               ))}
@@ -162,8 +162,8 @@ export default function HolidayLetWebsites() {
                     <span aria-hidden="true" className="text-sm text-foreground/50">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-xl text-foreground">{o.title}</h3>
-                    <p className="text-base lg:text-lg leading-relaxed text-foreground/80">{o.text}</p>
+                    <h3 className="text-lg text-foreground">{o.title}</h3>
+                    <p className="text-sm lg:text-base leading-relaxed text-foreground/80">{o.text}</p>
                     {o.example && (
                       <p className="text-sm text-foreground/60">
                         Example:{" "}
@@ -190,7 +190,7 @@ export default function HolidayLetWebsites() {
               >
                 What your site can include
               </h2>
-              <ul className="md:col-span-8 flex flex-col gap-4 text-base lg:text-lg leading-relaxed text-foreground/80">
+              <ul className="md:col-span-8 flex flex-col gap-4 text-sm lg:text-base leading-relaxed text-foreground/80">
                 {features.map((f) => (
                   <li key={f} className="border-b border-foreground/10 pb-4">
                     {f}
@@ -221,7 +221,7 @@ export default function HolidayLetWebsites() {
           <section aria-label="Client review" className="border-t border-foreground/20 pt-16 sm:pt-24">
             <AnimateIn>
               <figure className="max-w-3xl mx-auto flex flex-col gap-4 sm:text-center">
-                <blockquote className="text-xl lg:text-2xl leading-relaxed text-foreground">
+                <blockquote className="text-lg lg:text-xl leading-relaxed text-foreground">
                   &ldquo;I went with him to design and develop a website for my rental property on
                   the Isle of Skye. He took the time to understand my ideas and vision and
                   translated them into a website that I&rsquo;m genuinely delighted with.&rdquo;
