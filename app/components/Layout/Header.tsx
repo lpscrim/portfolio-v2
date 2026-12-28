@@ -82,7 +82,7 @@ export default function Header() {
         {/* Desktop links / Mobile menu */}
         <div className="flex-1 flex justify-end items-center">
           <div className="hidden md:flex capitalize text-background tracking-wide">
-            <div className=" gap-x-2 xl:gap-x-4 items-center mt-0.5 flex text-sm">
+            <div className="gap-x-2 xl:gap-x-4 items-center mt-0.5 flex text-sm">
               <Link
                 href="/projects"
                 className="header-link relative inline-block hover:brightness-105 rounded-xs px-2 transition-all duration-500"
@@ -145,7 +145,7 @@ export default function Header() {
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="flex flex-col gap-y-2 pb-2 pl-5 text-sm tracking-wide">
+          <div className="flex flex-col gap-y-2 pb-2 pl-5 sm:pl-10 text-sm tracking-wide">
             <Link
               href="/projects"
               tabIndex={mobileMenuOpen ? undefined : -1}

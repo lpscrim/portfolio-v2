@@ -8,22 +8,123 @@ gsap.registerPlugin(ScrollTrigger);
 
 const inputClass =
   "block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50";
-const selectClass = `${inputClass} appearance-none pr-8`;
 
-function SelectArrow() {
+function Select({
+  id,
+  name,
+  placeholder,
+  options,
+  disabled,
+}: {
+  id: string;
+  name: string;
+  placeholder: string;
+  options: readonly string[];
+  disabled?: boolean;
+}) {
+  const [value, setValue] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const hiddenRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrapperRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const form = hiddenRef.current?.form;
+    const onReset = () => setValue("");
+    document.addEventListener("pointerdown", onPointerDown);
+    form?.addEventListener("reset", onReset);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      form?.removeEventListener("reset", onReset);
+    };
+  }, []);
+
+  const toggle = () => {
+    if (disabled) return;
+    setActive(Math.max(0, options.indexOf(value)));
+    setOpen((o) => !o);
+  };
+
+  const choose = (option: string) => {
+    setValue(option);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") return setOpen(false);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return toggle();
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActive((i) => (i + step + options.length) % options.length);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (open && active >= 0) choose(options[active]);
+      else toggle();
+    } else if (e.key === "Tab") {
+      setOpen(false);
+    }
+  };
+
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-foreground/60"
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-        clipRule="evenodd"
-      />
-    </svg>
+    <div ref={wrapperRef} className="relative">
+      <input ref={hiddenRef} type="hidden" name={name} value={value} />
+      <button
+        type="button"
+        id={id}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-list`}
+        disabled={disabled}
+        onClick={toggle}
+        onKeyDown={onKeyDown}
+        className={`${inputClass} pr-8 text-left ${value ? "" : "text-foreground/50"}`}
+      >
+        {value || placeholder}
+      </button>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        className={`pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-foreground/60 transition-transform duration-300 ease-out ${
+          open ? "rotate-180" : ""
+        }`}
+      >
+        <path
+          fillRule="evenodd"
+          d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+          clipRule="evenodd"
+        />
+      </svg>
+      <ul
+        id={`${id}-list`}
+        role="listbox"
+        className={`absolute left-0 right-0 top-full z-20 mt-1 max-h-60 origin-top overflow-auto rounded-xs bg-background py-1 text-sm text-foreground shadow-lg outline-1 outline-secondary/60 transition-all duration-200 ease-out ${
+          open
+            ? "visible translate-y-0 scale-y-100 opacity-100"
+            : "invisible -translate-y-2 scale-y-95 opacity-0"
+        }`}
+      >
+        {options.map((option, i) => (
+          <li
+            key={option}
+            role="option"
+            aria-selected={option === value}
+            onPointerEnter={() => setActive(i)}
+            onClick={() => choose(option)}
+            className={`cursor-pointer px-2 py-1.5 transition-colors duration-150 ${
+              i === active ? "bg-secondary/20" : ""
+            } ${option === value ? "font-medium text-accent" : ""}`}
+          >
+            {option}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -228,22 +329,14 @@ export default function Form() {
                   <label htmlFor="projectType" className="sr-only">
                     Project type
                   </label>
-                  <div className="relative mt-2">
-                    <select
+                  <div className="mt-2">
+                    <Select
                       id="projectType"
                       name="projectType"
-                      defaultValue=""
+                      placeholder="Project type"
+                      options={projectTypes}
                       disabled={isSubmitting}
-                      className={selectClass}
-                    >
-                      <option value="">Project type</option>
-                      {projectTypes.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    <SelectArrow />
+                    />
                   </div>
                 </div>
 
@@ -251,22 +344,14 @@ export default function Form() {
                   <label htmlFor="timeline" className="sr-only">
                     Timeline
                   </label>
-                  <div className="relative mt-2">
-                    <select
+                  <div className="mt-2">
+                    <Select
                       id="timeline"
                       name="timeline"
-                      defaultValue=""
+                      placeholder="Timeline"
+                      options={timelines}
                       disabled={isSubmitting}
-                      className={selectClass}
-                    >
-                      <option value="">Timeline</option>
-                      {timelines.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    <SelectArrow />
+                    />
                   </div>
                 </div>
 
