@@ -99,7 +99,7 @@ export default function Card({
       ref={cardRef}
       className={
         `group relative flex h-full w-full cursor-pointer flex-col justify-center overflow-hidden rounded-xs ` +
-        `transition-[opacity,translate,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-md ` +
+        `transition-[opacity,translate,transform,filter,box-shadow] duration-700 ease-out motion-reduce:transition-none hover:shadow-sm ` +
         (hasEnteredView
           ? "translate-y-0 opacity-100 "
           : "translate-y-12 opacity-0 ") +
@@ -108,14 +108,14 @@ export default function Card({
     >
       <Link href={"/projects/" + content.slug} className="w-full h-full">
         <div
-          className={"absolute -inset-8 bg-cover bg-center blur-3xl opacity-60"}
+          className={"absolute -inset-8 bg-cover bg-center blur-3xl opacity-40"}
           style={{ backgroundImage: `url(${content.img})` }}
         />
         <div
           className={
             `absolute inset-0 w-full h-full ` +
             (main
-              ? "bg-background/60"
+              ? "bg-background/50"
               : " bg-foreground/70")
           }
         />
@@ -149,7 +149,7 @@ export default function Card({
           style={{ position: "relative", zIndex: 10 }}
         >
           <div className="text-base -mt-2 lg:-mt-9 w-full justify-center flex">
-            <div className={`md:text-xl inline-block ` + (main ? "transition-colors duration-600 group-hover:bg-background/60" : "")} >
+            <div className={`md:text-xl inline-block ` + (main ? "transition-colors duration-600 group-hover:bg-background/0" : "")} >
               <h2
                 className={
                   ` text-sm sm:text-base font-medium` +

@@ -68,9 +68,9 @@ export default function Header() {
         className="relative max-w-8xl mx-auto flex w-full items-center overflow-hidden justify-between px-4 h-13 sm:px-8 "
       >
         {/* Name */}
-        <div className="flex flex-1 text-base items-center">
+        <div className="flex flex-1 text-sm items-center">
           <Link href="/" className="header-link relative inline-block">
-            <span className={`block capitalize whitespace-nowrap tracking-wide mt-0.5 text-background/90 hover:text-background transition-all duration-500`}>
+            <span className={`block capitalize whitespace-nowrap tracking-wide mt-0.5 text-background hover:brightness-105 transition-all duration-500`}>
               lewis scrimgeour
             </span>
             <span
@@ -81,11 +81,11 @@ export default function Header() {
         </div>
         {/* Desktop links / Mobile menu */}
         <div className="flex-1 flex justify-end items-center">
-          <div className="hidden md:flex capitalize text-background/90 tracking-wide">
+          <div className="hidden md:flex capitalize text-background tracking-wide">
             <div className=" gap-x-2 xl:gap-x-4 items-center mt-0.5 flex text-sm">
               <Link
                 href="/projects"
-                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
+                className="header-link relative inline-block hover:brightness-105 rounded-xs px-2 transition-all duration-500"
               >
                 projects
                 <span
@@ -95,7 +95,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/#about-me"
-                className="header-link relative inline-block hover:text-background rounded-xs px-2 transition-colors duration-500"
+                className="header-link relative inline-block hover:brightness-105 rounded-xs px-2 transition-all duration-500"
               >
                 about
                 <span
@@ -106,7 +106,7 @@ export default function Header() {
               <Link
                 href="#contact"
                 onClick={handleContactClick}
-                className="header-link relative inline-block hover:text-background rounded-xs px-2 xl:px-2 transition-colors duration-500"
+                className="header-link relative inline-block hover:brightness-105 rounded-xs px-2 xl:px-2 transition-all duration-500"
               >
                 contact
                 <span
@@ -149,7 +149,7 @@ export default function Header() {
             <Link
               href="/projects"
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+              className={`relative self-start text-background/90 hover:brightness-105 text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"
@@ -163,7 +163,7 @@ export default function Header() {
               href="/#about-me"
               onClick={() => setMobileMenuOpen(false)}
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+              className={`relative self-start text-background/90 hover:brightness-105 text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"
@@ -177,7 +177,7 @@ export default function Header() {
               href="#contact"
               onClick={handleContactClick}
               tabIndex={mobileMenuOpen ? undefined : -1}
-              className={`relative self-start text-background/90 hover:text-background text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
+              className={`relative self-start text-background/90 hover:brightness-105 text-left active:translate-y-px transition-[opacity,transform,color] lowercase motion-reduce:transition-none ${
                 mobileMenuOpen
                   ? "translate-y-0 opacity-100 duration-200"
                   : "-translate-y-2 opacity-0 duration-0"
