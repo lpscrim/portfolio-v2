@@ -8,6 +8,25 @@ gsap.registerPlugin(ScrollTrigger);
 
 const inputClass =
   "block w-full rounded-xs bg-background/80 px-2 py-1.5 text-sm text-foreground outline-1 -outline-offset-1 outline-secondary/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50";
+const selectClass = `${inputClass} appearance-none pr-8`;
+
+function SelectArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-foreground/60"
+    >
+      <path
+        fillRule="evenodd"
+        d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
 export default function Form() {
   const formRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
@@ -209,13 +228,13 @@ export default function Form() {
                   <label htmlFor="projectType" className="sr-only">
                     Project type
                   </label>
-                  <div className="mt-2">
+                  <div className="relative mt-2">
                     <select
                       id="projectType"
                       name="projectType"
                       defaultValue=""
                       disabled={isSubmitting}
-                      className={inputClass}
+                      className={selectClass}
                     >
                       <option value="">Project type</option>
                       {projectTypes.map((option) => (
@@ -224,6 +243,7 @@ export default function Form() {
                         </option>
                       ))}
                     </select>
+                    <SelectArrow />
                   </div>
                 </div>
 
@@ -231,13 +251,13 @@ export default function Form() {
                   <label htmlFor="timeline" className="sr-only">
                     Timeline
                   </label>
-                  <div className="mt-2">
+                  <div className="relative mt-2">
                     <select
                       id="timeline"
                       name="timeline"
                       defaultValue=""
                       disabled={isSubmitting}
-                      className={inputClass}
+                      className={selectClass}
                     >
                       <option value="">Timeline</option>
                       {timelines.map((option) => (
@@ -246,6 +266,7 @@ export default function Form() {
                         </option>
                       ))}
                     </select>
+                    <SelectArrow />
                   </div>
                 </div>
 
