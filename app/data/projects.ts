@@ -27,6 +27,29 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
+    title: "Boxed Forests",
+    slug: "boxed-forests",
+    type: "climate blog website",
+    brief:
+      "A climate blog about cities, culture and policy, with a full-screen forest hero and a calm layout made for reading.",
+    description:
+      "Boxed Forests is a climate blog with essays on how cities, culture and policy shape the way we live with a changing climate. The site needed to give long articles room to breathe, and still have a character of its own.\n\nThe homepage opens on a misty forest photograph with the name set large among the trees. On scroll, it moves up into the header. The rest is quieter: picture cards, a simple articles list, and pages built around the text and photographs.\n\nArticles are simple text files, with an editing screen for writing and adding images, so there is no database to look after. Each one has its own search title, description and sharing image.",
+    highlights: [
+      "Layered hero, with the title sitting behind a tree in the photograph",
+      "Animated title that retypes itself in the header on scroll",
+      "Articles page with list and thumbnail views",
+      "Editing screen for articles, images and the About page",
+      "Contact panel that slides up on any page",
+      "Search descriptions, structured data and sharing images for each article",
+    ],
+    role: "Design and build",
+    img: "/projects/bxf1.webp",
+    vid: "/Vids/compressed/Box1.mp4",
+    url: "https://www.boxedforests.com",
+    date: "2026-12-31",
+    tech: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Decap CMS", "Lenis"],
+  },
+  {
     title: "Daydreamteam",
     slug: "daydreamteam",
     type: "photography portfolio",

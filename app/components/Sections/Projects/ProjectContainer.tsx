@@ -38,7 +38,7 @@ export default function ProjectContainer() {
         </div>
         <div className="parallax-layer pointer-events-auto fixed top-0 left-0 w-full h-[105lvh] flex flex-col items-end justify-start z-7 pr-4 xl:pr-0">
           <div className="w-full xl:max-w-7xl xl:mx-auto flex flex-col items-end pr-8">
-            <h2 className="home-title mt-150 md:mt-120 text-background text-4xl lg:text-5xl border-4 border-transparent hover:border-white/80 transition-all duration-1250 rounded-md fade-in pb-1 pt-2 brightness-150">2026</h2>
+            <h2 className="home-title mt-150 md:mt-145 text-background text-4xl lg:text-5xl border-4 border-transparent hover:border-white/80 transition-all duration-1250 rounded-md fade-in pb-1 pt-2 brightness-150">2026</h2>
             <h2 className="home-title mt-150 md:mt-300 text-background text-4xl lg:text-5xl border-4 border-transparent hover:border-white/80 transition-all duration-1250 rounded-md fade-in pb-1 pt-2 brightness-150">2025</h2>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function ProjectContainer() {
             sizes="100vw"
           />
         </div>
-        <div className="parallax-layer pointer-events-auto fixed top-0 left-0 w-full h-4vh flex items-center justify-center z-15 px-1 sm:px-4 will-change-transform">
+        <div className="parallax-layer pointer-events-auto fixed top-0 left-0 w-full flex items-center justify-center z-15 px-1 sm:px-4 will-change-transform">
           <Proj />
         </div>
         <div className="parallax-layer pointer-events-none fixed z-25 w-full left-0 top-0 -mt-0.5 will-change-transform">
