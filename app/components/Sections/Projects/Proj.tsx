@@ -53,7 +53,7 @@ export default function Proj() {
         </div>
       )}
 
-      <div className="sm:px-4 lg:pl-8 max-w-3xl xl:max-w-4xl mt-200 text-foreground flex flex-col gap-y-40 lg:gap-y-50">
+      <div className="sm:px-4 lg:pl-8 max-w-3xl xl:max-w-4xl mt-200 text-foreground flex flex-col gap-y-40 lg:gap-y-60">
         {projects.map((project) => (
           <div key={project.slug} className="rounded-sm" id={`project-${project.slug}`}>
             <Card content={project} />

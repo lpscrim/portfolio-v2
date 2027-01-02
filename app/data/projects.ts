@@ -44,7 +44,7 @@ const allProjects: Project[] = [
     ],
     role: "Design and build",
     img: "/projects/bxf1.webp",
-    vid: "/Vids/compressed/Bxf.mp4",
+    vid: "/Vids/compressed/Box1.mp4",
     url: "https://www.boxedforests.com",
     date: "2026-12-31",
     tech: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Decap CMS", "Lenis"],
